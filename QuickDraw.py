@@ -105,7 +105,7 @@ class QuickDrawCommand:
         sketch = doc.addObject("Sketcher::SketchObject", "QuickSketch")
 
         if target_obj and target_face_name:
-            sketch.Support = (target_obj, (target_face_name,))
+            sketch.AttachmentSupport = [(target_obj, target_face_name)]
             sketch.MapMode = "FlatFace"
             FreeCAD.Console.PrintMessage(
                 f"QuickDraw: Sketch anexado à face '{target_face_name}' de '{target_obj.Label}' (MapMode: FlatFace).\n"
