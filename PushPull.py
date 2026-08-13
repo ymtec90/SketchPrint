@@ -1,5 +1,5 @@
 # FreeCAD SketchPrint Workbench - Comando PushPull
-# Ferramenta estilo SketchUp para extrusão rápida de sketches/faces com lógica automática de corte e adição.
+# Ferramenta estilo SketchUp para extrusão rápida de sketches com lógica automática de corte e adição.
 
 import os
 import inspect
@@ -33,94 +33,61 @@ def get_icon_path(icon_name="SketchPrint.svg"):
     return ""
 
 
+def set_visibility(obj, visible: bool):
+    """Oculte ou exiba o objeto na Tree View de forma defensiva."""
+    if obj is not None and hasattr(obj, "ViewObject") and obj.ViewObject is not None:
+        try:
+            obj.ViewObject.Visibility = visible
+        except Exception:
+            pass
+
+
 class PushPullCommand:
     """
     Comando PushPull (Estilo SketchUp):
-    1. Permite selecionar um Sketch fechado ou uma face 2D/3D.
-    2. Aceita entrada de valor numérico para a distância de extrusão (mm).
-    3. Detecta a direção da extrusão:
-       - Se for para DENTRO de um sólido existente -> realiza corte booleano (Pocket).
-       - Se for para FORA ou em espaço livre -> realiza adição de material (Pad).
+    1. Valida se há um Sketcher::SketchObject selecionado.
+    2. Solicita a distância em milímetros ao usuário (QInputDialog.getDouble).
+    3. Positivo: Crie uma extrusão (Part::Extrusion) na direção da Normal do sketch.
+    4. Negativo: Crie uma extrusão no sentido oposto e execute um corte booleano (Part::Cut)
+       subtraindo a nova extrusão do sólido base ancorado via sketch.AttachmentSupport[0][0].
+    5. Gerencia a visibilidade dos objetos na árvore para manter apenas o resultado visível.
     """
 
     def GetResources(self):
         return {
             'Pixmap': get_icon_path("SketchPrint.svg"),
             'MenuText': 'Push/Pull',
-            'ToolTip': 'Extrudar face ou sketch (Adicionar/Cortar material estilo SketchUp)',
+            'ToolTip': 'Empurrar/Puxar (Extrudar ou Cortar) a partir de um esboço selecionado',
             'CmdType': 'ForEdit'
         }
 
     def IsActive(self):
-        """O comando fica ativo quando há a interface do FreeCAD em execução."""
+        """O comando fica ativo quando a interface do FreeCAD estiver em execução."""
         return True
 
-    def Activated(self):
-        doc = FreeCAD.ActiveDocument
-        if not doc:
-            FreeCAD.Console.PrintError("Push/Pull: Nenhum documento ativo encontrado.\n")
-            return
-
-        # 1. Obter a seleção atual na viewport
-        selection = FreeCADGui.Selection.getSelectionEx()
-        if not selection:
-            FreeCAD.Console.PrintWarning(
-                "Push/Pull: Selecione um Sketch fechado ou uma face plana antes de acionar o Push/Pull.\n"
-            )
-            return
-
-        selected_info = selection[0]
-        selected_obj = selected_info.Object
-        sub_names = selected_info.SubElementNames
-        sub_objs = selected_info.SubObjects
-
-        base_shape = None
-        face_name = None
-
-        # Identifica se a seleção é um Sketcher::SketchObject ou uma Face
-        if selected_obj.isDerivedFrom("Sketcher::SketchObject"):
-            if hasattr(selected_obj, "Shape") and selected_obj.Shape.Wires:
-                try:
-                    base_shape = Part.Face(selected_obj.Shape.Wires[0])
-                except Exception:
-                    base_shape = selected_obj.Shape
-        elif sub_objs and isinstance(sub_objs[0], Part.Face):
-            base_shape = sub_objs[0]
-            if sub_names:
-                face_name = sub_names[0]
-        elif hasattr(selected_obj, "Shape") and selected_obj.Shape.Faces:
-            base_shape = selected_obj.Shape.Faces[0]
-
-        if not base_shape:
-            FreeCAD.Console.PrintError("Push/Pull: Não foi possível determinar uma face plana válida para extrusão.\n")
-            return
-
-        # 2. Solicitar valor numérico de distância ao usuário
-        distance = self.get_distance_input()
-        if distance is None or distance == 0:
-            FreeCAD.Console.PrintMessage("Push/Pull: Operação cancelada.\n")
-            return
-
-        # 3. Executar o Push/Pull com lógica booleana (Pad/Pocket)
-        self.execute_push_pull(doc, selected_obj, base_shape, distance, face_name)
-
     def get_distance_input(self, default_val=10.0):
-        """Abre janela de diálogo para o usuário inserir a distância de extrusão em milímetros."""
+        """Abre janela de diálogo para o usuário inserir a distância em milímetros."""
         try:
-            from PySide2 import QtWidgets
+            from PySide6 import QtWidgets
+            QInputDialog = QtWidgets.QInputDialog
         except ImportError:
             try:
-                from PySide6 import QtWidgets
+                from PySide2 import QtWidgets
+                QInputDialog = QtWidgets.QInputDialog
             except ImportError:
                 try:
                     from PySide import QtGui as QtWidgets
+                    QInputDialog = QtWidgets.QInputDialog
                 except ImportError:
-                    return default_val
+                    try:
+                        from PySide.QtGui import QInputDialog
+                    except ImportError:
+                        return default_val
 
-        val, ok = QtWidgets.QInputDialog.getDouble(
+        val, ok = QInputDialog.getDouble(
             None,
-            "Push/Pull - SketchPrint",
-            "Distância de extrusão (mm):\n(Valores positivos = para fora / Valores negativos = para dentro)",
+            "Push/Pull",
+            "Distância (mm):",
             default_val,
             -10000.0,
             10000.0,
@@ -128,88 +95,121 @@ class PushPullCommand:
         )
         return val if ok else None
 
-    def execute_push_pull(self, doc, base_obj, face_shape, distance, face_name=None):
-        """Executa a extrusão e aplica fusão (Pad) ou corte (Pocket) com base no vetor de extrusão."""
-        # Calcula vetor normal da face
-        try:
-            u_mid = (face_shape.ParameterRange[0] + face_shape.ParameterRange[1]) / 2.0
-            v_mid = (face_shape.ParameterRange[2] + face_shape.ParameterRange[3]) / 2.0
-            normal = face_shape.normalAt(u_mid, v_mid)
-        except Exception:
-            normal = FreeCAD.Vector(0, 0, 1)
-
-        # Gera sólido de teste para verificar intersecção booleana com o sólido existente
-        extrude_vector = normal * distance
-        try:
-            test_solid = face_shape.extrude(extrude_vector)
-        except Exception as e:
-            FreeCAD.Console.PrintError(f"PushPull: Falha ao gerar geometria de extrusão: {e}\n")
+    def Activated(self):
+        doc = FreeCAD.ActiveDocument
+        if not doc:
+            FreeCAD.Console.PrintError("Push/Pull: Nenhum documento ativo encontrado.\n")
             return
 
-        # Identifica sólidos existentes no documento
-        existing_solids = []
-        for obj in doc.Objects:
-            if obj != base_obj and hasattr(obj, "Shape") and not obj.Shape.isNull():
-                if obj.Shape.Solids:
-                    existing_solids.append(obj)
-
-        target_solid_obj = None
-        is_inward = False
-
-        for solid_obj in existing_solids:
-            try:
-                common_shape = solid_obj.Shape.common(test_solid)
-                if common_shape and hasattr(common_shape, "Volume") and common_shape.Volume > 1e-3:
-                    is_inward = True
-                    target_solid_obj = solid_obj
+        # 1. Validação de Seleção: Deve haver um Sketcher::SketchObject selecionado ativo
+        selection = FreeCADGui.Selection.getSelection()
+        sketch = None
+        if selection:
+            for sel_obj in selection:
+                if hasattr(sel_obj, "isDerivedFrom") and sel_obj.isDerivedFrom("Sketcher::SketchObject"):
+                    sketch = sel_obj
                     break
-            except Exception:
-                pass
 
-        if not target_solid_obj and existing_solids and distance < 0:
-            target_solid_obj = existing_solids[0]
+        if not sketch:
+            FreeCAD.Console.PrintError(
+                "Push/Pull: Seleção inválida. É necessário selecionar um Sketcher::SketchObject ativo.\n"
+            )
+            return
 
-        # Criação do objeto de Extrusão no FreeCAD
-        ext_obj = doc.addObject("Part::Extrusion", "PushPull_Extrusion")
-        ext_obj.Base = base_obj
-        ext_obj.DirMode = "Custom"
-        ext_obj.Dir = normal
-        ext_obj.LengthFwd = abs(distance) if distance > 0 else 0
-        ext_obj.LengthRev = abs(distance) if distance < 0 else 0
-        ext_obj.Solid = True
+        # 2. Entrada de Dados (QInputDialog.getDouble)
+        distance = self.get_distance_input()
+        if distance is None or distance == 0:
+            FreeCAD.Console.PrintMessage("Push/Pull: Operação cancelada ou distância nula.\n")
+            return
 
-        doc.recompute()
+        # 3. Lógica Booleana Automática (Push/Pull)
+        # Direção da Normal do Sketch/Face
+        normal_vec = FreeCAD.Vector(0, 0, 1)
+        if hasattr(sketch, "Placement") and hasattr(sketch.Placement, "Rotation"):
+            normal_vec = sketch.Placement.Rotation.multVec(FreeCAD.Vector(0, 0, 1))
 
-        # Operações booleanas automáticas (Pad / Pocket)
-        if target_solid_obj:
-            if is_inward or distance < 0:
-                # CORTE (Pocket / Subtração)
-                cut_obj = doc.addObject("Part::Cut", "PushPull_Pocket")
-                cut_obj.Base = target_solid_obj
+        # Identificar Sólido Base via sketch.AttachmentSupport[0][0]
+        base_solid = None
+        if hasattr(sketch, "AttachmentSupport") and sketch.AttachmentSupport and len(sketch.AttachmentSupport) > 0:
+            try:
+                base_solid = sketch.AttachmentSupport[0][0]
+            except (IndexError, TypeError, KeyError):
+                base_solid = None
+
+        result_obj = None
+
+        if distance > 0:
+            # POSITIVO (Empurrar / Adicionar): Extrusão na direção da Normal
+            ext_obj = doc.addObject("Part::Extrusion", "PushPull_Extrusion")
+            ext_obj.Base = sketch
+            ext_obj.DirMode = "Custom"
+            ext_obj.Dir = normal_vec
+            ext_obj.LengthFwd = distance
+            ext_obj.LengthRev = 0.0
+            ext_obj.Solid = True
+
+            doc.recompute()
+
+            # Gerenciamento da Árvore: Oculta objetos originais e deixa apenas a extrusão visível
+            set_visibility(sketch, False)
+            if base_solid:
+                set_visibility(base_solid, False)
+            set_visibility(ext_obj, True)
+
+            result_obj = ext_obj
+            FreeCAD.Console.PrintMessage(f"Push/Pull: Extrusão de {distance:.2f} mm criada com sucesso.\n")
+
+        else:
+            # NEGATIVO (Puxar / Cortar): Extrusão no sentido oposto + Corte Booleano
+            abs_dist = abs(distance)
+            opposite_dir = -normal_vec
+
+            ext_obj = doc.addObject("Part::Extrusion", "PushPull_Extrusion")
+            ext_obj.Base = sketch
+            ext_obj.DirMode = "Custom"
+            ext_obj.Dir = opposite_dir
+            ext_obj.LengthFwd = abs_dist
+            ext_obj.LengthRev = 0.0
+            ext_obj.Solid = True
+
+            doc.recompute()
+
+            if base_solid:
+                # Executa corte booleano (Part::Cut) subtraindo a extrusão do sólido base
+                cut_obj = doc.addObject("Part::Cut", "PushPull_Cut")
+                cut_obj.Base = base_solid
                 cut_obj.Tool = ext_obj
 
-                target_solid_obj.ViewObject.Visibility = False
-                ext_obj.ViewObject.Visibility = False
+                doc.recompute()
+
+                # Gerenciamento da Árvore: Oculta Base, Sketch e a Extrusão intermediária, deixando apenas o Corte visível
+                set_visibility(base_solid, False)
+                set_visibility(sketch, False)
+                set_visibility(ext_obj, False)
+                set_visibility(cut_obj, True)
+
+                result_obj = cut_obj
                 FreeCAD.Console.PrintMessage(
-                    f"PushPull: Corte booleano (Pocket) executado em '{target_solid_obj.Label}'.\n"
+                    f"Push/Pull: Corte booleano de {abs_dist:.2f} mm executado em '{base_solid.Label}'.\n"
                 )
             else:
-                # ADIÇÃO (Pad / Fusão)
-                fuse_obj = doc.addObject("Part::Fuse", "PushPull_Pad")
-                fuse_obj.Base = target_solid_obj
-                fuse_obj.Tool = ext_obj
-
-                target_solid_obj.ViewObject.Visibility = False
-                ext_obj.ViewObject.Visibility = False
-                FreeCAD.Console.PrintMessage(
-                    f"PushPull: Adição booleana de material (Pad) executada em '{target_solid_obj.Label}'.\n"
+                # Caso não haja sólido base ancorado via AttachmentSupport
+                set_visibility(sketch, False)
+                set_visibility(ext_obj, True)
+                result_obj = ext_obj
+                FreeCAD.Console.PrintWarning(
+                    f"Push/Pull: Extrusão de {abs_dist:.2f} mm criada, mas nenhum sólido base foi identificado em AttachmentSupport[0][0] para o corte.\n"
                 )
-        else:
-            FreeCAD.Console.PrintMessage("PushPull: Novo sólido criado com sucesso.\n")
 
+        # 5. Finalização: Recalcula documento e atualiza seleção
         doc.recompute()
         FreeCADGui.Selection.clearSelection()
+        if result_obj:
+            FreeCADGui.Selection.addSelection(result_obj)
 
 
 # Registra o comando no FreeCADGui
-FreeCADGui.addCommand("SketchPrint_PushPull", PushPullCommand())
+if hasattr(FreeCADGui, "addCommand"):
+    FreeCADGui.addCommand("SketchPrint_PushPull", PushPullCommand())
+
+
