@@ -30,27 +30,17 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
     MenuText = "SketchPrint"
     ToolTip = "Modelagem rápida para impressão 3D (estilo SketchUp)"
 
-    def __init__(self):
-        super().__init__()
-        try:
-            icon_file = os.path.join(dir_path, "Resources", "icons", "SketchPrint.svg")
-            if os.path.exists(icon_file):
-                self.Icon = icon_file
-            else:
-                self.Icon = ""
-        except Exception as e:
-            if hasattr(FreeCAD, "Console"):
-                FreeCAD.Console.PrintWarning(f"SketchPrint: falha ao definir ícone do Workbench ({e})\n")
-            self.Icon = ""
+    # Pega o caminho absoluto do arquivo atual, independente de como o FreeCAD o chamou
+    Icon = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Resources", "icons", "SketchPrint.svg")
 
     def Initialize(self):
         """
         Método chamado quando o workbench é carregado pela primeira vez.
         Configura toolbars, menus e comandos personalizados.
         """
-        import SketchPrint.QuickDraw
-        import SketchPrint.PushPull
-        import SketchPrint.PrintExport
+        import QuickDraw
+        import PushPull
+        import PrintExport
 
         # Barra de ferramentas do Workbench
         self.appendToolbar("Ferramentas SketchPrint", [
