@@ -4,12 +4,12 @@
   <description>Workbench para FreeCAD focado na modelagem rápida e intuitiva para impressão 3D (estilo SketchUp) com integração direta ao PrusaSlicer.</description>
   <version>1.0.0</version>
   <date>2026-08-13</date>
-  <author email="dev@example.com">SketchPrint Team</author>
-  <maintainer email="dev@example.com">SketchPrint Team</maintainer>
+  <author email="ymfstec@gmail.com">ymtec90</author>
+  <maintainer email="ymfstec@gmail.com">ymtec90</maintainer>
   <license>LGPL-2.1-or-later</license>
   <urls>
-    <url type="repository">https://github.com/example/SketchPrint</url>
-    <url type="readme">https://github.com/example/SketchPrint/blob/main/README.md</url>
+    <url type="repository">https://github.com/ymtec90/SketchPrint</url>
+    <url type="readme">https://github.com/ymtec90/SketchPrint/blob/main/README.md</url>
   </urls>
   <tag>freecad</tag>
   <tag>workbench</tag>
