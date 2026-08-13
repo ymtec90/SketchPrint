@@ -3,10 +3,9 @@
 
 import os
 import inspect
-import FreeCAD
 import FreeCADGui
 
-# Tenta usar __file__, se falhar, puxa o caminho pelo frame de execução
+# Descoberta do diretório base do módulo no escopo global
 try:
     current_file = __file__
 except NameError:
@@ -25,31 +24,25 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
     ToolTip = "Modelagem rápida para impressão 3D (estilo SketchUp)"
 
     # Caminho para o ícone padrão do Workbench
-    Icon = os.path.join(
-        dir_path,
-        "Resources",
-        "icons",
-        "SketchPrint.svg"
-    )
+    Icon = os.path.join(dir_path, "Resources", "icons", "SketchPrint.svg")
 
     def Initialize(self):
         """
         Método chamado quando o workbench é carregado pela primeira vez.
         Configura toolbars, menus e comandos personalizados.
         """
-        import SketchPrint
         import SketchPrint.QuickDraw
         import SketchPrint.PushPull
         import SketchPrint.PrintExport
 
-        # Lista de comandos da barra de ferramentas principal
+        # Barra de ferramentas do Workbench
         self.appendToolbar("Ferramentas SketchPrint", [
             "SketchPrint_QuickDraw",
             "SketchPrint_PushPull",
             "SketchPrint_PrintExport"
         ])
-        
-        # Estrutura de menu do Workbench
+
+        # Menu suspenso do Workbench
         self.appendMenu("SketchPrint", [
             "SketchPrint_QuickDraw",
             "SketchPrint_PushPull",
@@ -65,10 +58,12 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
 
     def Activated(self):
         """Método executado quando o usuário seleciona e ativa o Workbench."""
+        import FreeCAD
         FreeCAD.Console.PrintMessage("SketchPrint Workbench ativado.\n")
 
     def Deactivated(self):
         """Método executado quando o usuário troca para outro Workbench."""
+        import FreeCAD
         FreeCAD.Console.PrintMessage("SketchPrint Workbench desativado.\n")
 
     def ContextMenu(self, recipient):
