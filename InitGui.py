@@ -3,15 +3,22 @@
 
 import os
 import inspect
+import FreeCAD
 import FreeCADGui
 
-# Descoberta do diretório base do módulo no escopo global
+# Resolução defensiva do caminho do diretório base do Addon com garantia total de fallback
 try:
-    current_file = __file__
-except NameError:
-    current_file = inspect.getfile(inspect.currentframe())
-
-dir_path = os.path.dirname(os.path.abspath(current_file))
+    dir_path = os.path.dirname(os.path.abspath(__file__))
+except Exception:
+    try:
+        dir_path = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))
+    except Exception as e:
+        if hasattr(FreeCAD, "Console"):
+            FreeCAD.Console.PrintError(f"SketchPrint: falha ao resolver dir_path ({e})\n")
+        try:
+            dir_path = os.path.join(FreeCAD.getUserAppDataDir(), "Mod", "SketchPrint")
+        except Exception:
+            dir_path = os.getcwd()
 
 
 class SketchPrintWorkbench(FreeCADGui.Workbench):
@@ -23,8 +30,18 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
     MenuText = "SketchPrint"
     ToolTip = "Modelagem rápida para impressão 3D (estilo SketchUp)"
 
-    # Caminho para o ícone padrão do Workbench
-    Icon = os.path.join(dir_path, "Resources", "icons", "SketchPrint.svg")
+    def __init__(self):
+        super().__init__()
+        try:
+            icon_file = os.path.join(dir_path, "Resources", "icons", "SketchPrint.svg")
+            if os.path.exists(icon_file):
+                self.Icon = icon_file
+            else:
+                self.Icon = ""
+        except Exception as e:
+            if hasattr(FreeCAD, "Console"):
+                FreeCAD.Console.PrintWarning(f"SketchPrint: falha ao definir ícone do Workbench ({e})\n")
+            self.Icon = ""
 
     def Initialize(self):
         """
@@ -58,12 +75,10 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
 
     def Activated(self):
         """Método executado quando o usuário seleciona e ativa o Workbench."""
-        import FreeCAD
         FreeCAD.Console.PrintMessage("SketchPrint Workbench ativado.\n")
 
     def Deactivated(self):
         """Método executado quando o usuário troca para outro Workbench."""
-        import FreeCAD
         FreeCAD.Console.PrintMessage("SketchPrint Workbench desativado.\n")
 
     def ContextMenu(self, recipient):

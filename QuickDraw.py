@@ -7,13 +7,30 @@ import FreeCAD
 import FreeCADGui
 import Part
 
-# Tenta usar __file__, se falhar, puxa o caminho pelo frame de execução
+# Resolução defensiva do caminho do diretório base do Addon com garantia total de fallback
 try:
-    current_file = __file__
-except NameError:
-    current_file = inspect.getfile(inspect.currentframe())
+    dir_path = os.path.dirname(os.path.abspath(__file__))
+except Exception:
+    try:
+        dir_path = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))
+    except Exception as e:
+        if hasattr(FreeCAD, "Console"):
+            FreeCAD.Console.PrintError(f"SketchPrint (QuickDraw): falha ao resolver dir_path ({e})\n")
+        try:
+            dir_path = os.path.join(FreeCAD.getUserAppDataDir(), "Mod", "SketchPrint")
+        except Exception:
+            dir_path = os.getcwd()
 
-dir_path = os.path.dirname(os.path.abspath(current_file))
+
+def get_icon_path(icon_name="SketchPrint.svg"):
+    """Retorna o caminho absoluto do ícone com tratamento seguro de exceções."""
+    try:
+        path = os.path.join(dir_path, "Resources", "icons", icon_name)
+        if os.path.exists(path):
+            return path
+    except Exception:
+        pass
+    return ""
 
 
 def is_planar_face(sub_obj):
@@ -49,14 +66,8 @@ class QuickDrawCommand:
     """
 
     def GetResources(self):
-        icon_path = os.path.join(
-            dir_path,
-            "Resources",
-            "icons",
-            "SketchPrint.svg"
-        )
         return {
-            'Pixmap': icon_path,
+            'Pixmap': get_icon_path("SketchPrint.svg"),
             'MenuText': 'QuickDraw',
             'ToolTip': 'QuickDraw - Desenhar na Face',
             'CmdType': 'ForEdit'
@@ -94,14 +105,12 @@ class QuickDrawCommand:
         sketch = doc.addObject("Sketcher::SketchObject", "QuickSketch")
 
         if target_obj and target_face_name:
-            # Atribui a propriedade Support com a tupla do objeto e nome da face e define MapMode como 'FlatFace'
             sketch.Support = (target_obj, (target_face_name,))
             sketch.MapMode = "FlatFace"
             FreeCAD.Console.PrintMessage(
                 f"QuickDraw: Sketch anexado à face '{target_face_name}' de '{target_obj.Label}' (MapMode: FlatFace).\n"
             )
         else:
-            # Caso não haja seleção de face plana, cria no plano XY da origem
             sketch.MapMode = "Deactivated"
             FreeCAD.Console.PrintMessage("QuickDraw: Nenhuma face selecionada. Sketch criado no plano XY padrão.\n")
 
