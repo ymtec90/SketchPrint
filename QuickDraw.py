@@ -36,15 +36,16 @@ def is_planar_face(sub_obj):
     except Exception:
         pass
 
-    return True  # Fallback caso seja uma face padrão
+    return True  # Fallback para faces padrão
 
 
 class QuickDrawCommand:
     """
-    Comando QuickDraw:
-    1. Ativa/verifica a seleção de uma face plana no ambiente 3D.
-    2. Cria um Sketcher::SketchObject mapeado para a face (ou plano base XY se nada for selecionado).
-    3. Alinha a câmera ortogonalmente para modelagem rápida estilo SketchUp.
+    Comando QuickDraw (FreeCAD 1.1+):
+    1. Permite ao usuário selecionar uma face plana no modelo 3D.
+    2. Com um único clique, cria um Sketcher::SketchObject anexado a ela ('FlatFace').
+    3. Caso nenhuma face seja selecionada, cria o Sketch no plano XY da origem.
+    4. Alinha a câmera ortogonalmente via viewPlanar() e ativa o modo de edição.
     """
 
     def GetResources(self):
@@ -57,24 +58,24 @@ class QuickDrawCommand:
         return {
             'Pixmap': icon_path,
             'MenuText': 'QuickDraw',
-            'ToolTip': 'Desenhar esboço rápido em face plana ou plano base (estilo SketchUp)',
+            'ToolTip': 'QuickDraw - Desenhar na Face',
             'CmdType': 'ForEdit'
         }
 
     def IsActive(self):
-        """O comando fica ativo quando existe a GUI do FreeCAD pronta."""
+        """O comando fica ativo sempre que a GUI estiver pronta."""
         return True
 
     def Activated(self):
+        # Garante documento ativo
         doc = FreeCAD.ActiveDocument
         if not doc:
             doc = FreeCAD.newDocument("SketchPrint_Doc")
 
-        # 1. Verifica seleção atual na viewport 3D
+        # a. Obter a seleção ativa via FreeCADGui.Selection.getSelectionEx()
         selection = FreeCADGui.Selection.getSelectionEx()
         target_obj = None
         target_face_name = None
-        target_face = None
 
         if selection:
             for sel_info in selection:
@@ -85,53 +86,42 @@ class QuickDrawCommand:
                     if name.startswith("Face") and is_planar_face(sub):
                         target_obj = obj
                         target_face_name = name
-                        target_face = sub
                         break
                 if target_obj:
                     break
 
-        # 2. Cria o objeto Sketcher::SketchObject
+        # b & c. Criar objeto Sketcher::SketchObject e atribuir suporte
         sketch = doc.addObject("Sketcher::SketchObject", "QuickSketch")
 
         if target_obj and target_face_name:
-            sketch.Support = [(target_obj, target_face_name)]
+            # Atribui a propriedade Support com a tupla do objeto e nome da face e define MapMode como 'FlatFace'
+            sketch.Support = (target_obj, (target_face_name,))
             sketch.MapMode = "FlatFace"
             FreeCAD.Console.PrintMessage(
-                f"QuickDraw: Esboço criado e mapeado para a face '{target_face_name}' do objeto '{target_obj.Label}'.\n"
+                f"QuickDraw: Sketch anexado à face '{target_face_name}' de '{target_obj.Label}' (MapMode: FlatFace).\n"
             )
         else:
+            # Caso não haja seleção de face plana, cria no plano XY da origem
             sketch.MapMode = "Deactivated"
-            FreeCAD.Console.PrintMessage(
-                "QuickDraw: Nenhuma face plana selecionada. Esboço criado no plano base XY.\n"
-            )
+            FreeCAD.Console.PrintMessage("QuickDraw: Nenhuma face selecionada. Sketch criado no plano XY padrão.\n")
 
+        # d. Execute o recompute no documento ativo
         doc.recompute()
 
-        # 3. Seleciona o novo esboço
+        # Seleciona o novo sketch na GUI
         FreeCADGui.Selection.clearSelection()
         FreeCADGui.Selection.addSelection(sketch)
 
-        # 4. Alinha a câmera ortogonalmente e abre o modo de edição
-        self.align_camera_and_edit(sketch, target_face)
+        # e. Alinhar a câmera para olhar perpendicularmente para o plano da face/sketch
+        if FreeCADGui.ActiveDocument and FreeCADGui.ActiveDocument.ActiveView:
+            try:
+                FreeCADGui.ActiveDocument.ActiveView.viewPlanar()
+            except Exception as e:
+                FreeCAD.Console.PrintWarning(f"QuickDraw: Não foi possível alinhar a visão via viewPlanar(): {e}\n")
 
-    def align_camera_and_edit(self, sketch, face=None):
-        """Alinha a câmera de forma ortogonal à face/esboço e ativa a edição."""
-        view = FreeCADGui.ActiveDocument.ActiveView if FreeCADGui.ActiveDocument else None
-        
-        if view:
-            # Alterna para câmera Ortogonal (estilo desenho 2D/SketchUp)
-            view.setCameraType("Orthographic")
-
-            if face:
-                # Alinha a visão ortogonalmente à seleção da face
-                FreeCADGui.SendMsgToActiveView("ViewSelection")
-            else:
-                # Alinha à vista superior (Plano XY)
-                view.viewTop()
-
-        # Ativa o modo de edição do Sketcher na GUI
-        if FreeCADGui.ActiveDocument:
-            FreeCADGui.ActiveDocument.setEdit(sketch)
+        # f. Colocar o FreeCAD no modo de edição do Sketch ativo
+        if FreeCADGui.activeDocument():
+            FreeCADGui.activeDocument().setEdit(sketch.Name)
 
 
 # Registra o comando no FreeCADGui
