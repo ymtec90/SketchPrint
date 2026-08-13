@@ -139,7 +139,7 @@ class PushPullCommand:
         result_obj = None
 
         if distance > 0:
-            # POSITIVO (Empurrar / Adicionar): Extrusão na direção da Normal
+            # POSITIVO (Empurrar / Adicionar): Extrusão na direção da Normal + União Booleana (Fuse)
             ext_obj = doc.addObject("Part::Extrusion", "PushPull_Extrusion")
             ext_obj.Base = sketch
             ext_obj.DirMode = "Custom"
@@ -150,14 +150,30 @@ class PushPullCommand:
 
             doc.recompute()
 
-            # Gerenciamento da Árvore: Oculta objetos originais e deixa apenas a extrusão visível
-            set_visibility(sketch, False)
             if base_solid:
-                set_visibility(base_solid, False)
-            set_visibility(ext_obj, True)
+                # Executa união booleana (Part::Fuse) unindo o sólido base e a nova extrusão em um único objeto
+                fuse_obj = doc.addObject("Part::Fuse", "PushPull_Fuse")
+                fuse_obj.Base = base_solid
+                fuse_obj.Tool = ext_obj
 
-            result_obj = ext_obj
-            FreeCAD.Console.PrintMessage(f"Push/Pull: Extrusão de {distance:.2f} mm criada com sucesso.\n")
+                doc.recompute()
+
+                # Gerenciamento da Árvore: Oculta Sketch, Sólido Base original e Extrusão intermediária
+                set_visibility(sketch, False)
+                set_visibility(base_solid, False)
+                set_visibility(ext_obj, False)
+                set_visibility(fuse_obj, True)
+
+                result_obj = fuse_obj
+                FreeCAD.Console.PrintMessage(
+                    f"Push/Pull: União booleana (Fuse) de {distance:.2f} mm executada em '{base_solid.Label}'.\n"
+                )
+            else:
+                # Caso não haja sólido base ancorado via AttachmentSupport
+                set_visibility(sketch, False)
+                set_visibility(ext_obj, True)
+                result_obj = ext_obj
+                FreeCAD.Console.PrintMessage(f"Push/Pull: Extrusão de {distance:.2f} mm criada com sucesso.\n")
 
         else:
             # NEGATIVO (Puxar / Cortar): Extrusão no sentido oposto + Corte Booleano
