@@ -62,7 +62,7 @@ class QuickDrawCommand:
     1. Permite ao usuário selecionar uma face plana no modelo 3D.
     2. Com um único clique, cria um Sketcher::SketchObject anexado a ela ('FlatFace').
     3. Caso nenhuma face seja selecionada, cria o Sketch no plano XY da origem.
-    4. Alinha a câmera ortogonalmente via viewPlanar() e ativa o modo de edição.
+    4. Ativa o modo de edição do Sketch (o FreeCAD realiza o alinhamento de câmera automático).
     """
 
     def GetResources(self):
@@ -83,7 +83,7 @@ class QuickDrawCommand:
         if not doc:
             doc = FreeCAD.newDocument("SketchPrint_Doc")
 
-        # a. Obter a seleção ativa via FreeCADGui.Selection.getSelectionEx()
+        # 1. Obter a seleção ativa via FreeCADGui.Selection.getSelectionEx()
         selection = FreeCADGui.Selection.getSelectionEx()
         target_obj = None
         target_face_name = None
@@ -101,7 +101,7 @@ class QuickDrawCommand:
                 if target_obj:
                     break
 
-        # b & c. Criar objeto Sketcher::SketchObject e atribuir suporte
+        # 2. Criar objeto Sketcher::SketchObject e atribuir suporte
         sketch = doc.addObject("Sketcher::SketchObject", "QuickSketch")
 
         if target_obj and target_face_name:
@@ -114,21 +114,14 @@ class QuickDrawCommand:
             sketch.MapMode = "Deactivated"
             FreeCAD.Console.PrintMessage("QuickDraw: Nenhuma face selecionada. Sketch criado no plano XY padrão.\n")
 
-        # d. Execute o recompute no documento ativo
+        # 3. Execute o recompute no documento ativo
         doc.recompute()
 
         # Seleciona o novo sketch na GUI
         FreeCADGui.Selection.clearSelection()
         FreeCADGui.Selection.addSelection(sketch)
 
-        # e. Alinhar a câmera para olhar perpendicularmente para o plano da face/sketch
-        if FreeCADGui.ActiveDocument and FreeCADGui.ActiveDocument.ActiveView:
-            try:
-                FreeCADGui.ActiveDocument.ActiveView.viewPlanar()
-            except Exception as e:
-                FreeCAD.Console.PrintWarning(f"QuickDraw: Não foi possível alinhar a visão via viewPlanar(): {e}\n")
-
-        # f. Colocar o FreeCAD no modo de edição do Sketch ativo
+        # 4. Ativa o modo de edição do Sketch (o FreeCAD alinha a câmera automaticamente ao entrar na edição)
         if FreeCADGui.activeDocument():
             FreeCADGui.activeDocument().setEdit(sketch.Name)
 
