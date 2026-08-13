@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ambientes virtuais
+.venv/
+venv/
+env/
+
+# Backup e autosave do FreeCAD
+*.FCStd1
+*~FCStd*
+*.FCMacro
+*.FCMat
+*.log
+
+# IDEs e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+*.swp

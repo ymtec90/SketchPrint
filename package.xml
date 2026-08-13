@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<package format="1">
+  <name>SketchPrint</name>
+  <description>Addon/Workbench do FreeCAD focado na modelagem rápida para impressão 3D (estilo SketchUp).</description>
+  <version>0.1.0</version>
+  <date>2026-08-12</date>
+  <author email="dev@example.com">SketchPrint Team</author>
+  <maintainer email="dev@example.com">SketchPrint Team</maintainer>
+  <license>LGPL-2.1-or-later</license>
+  <urls>
+    <url type="repository">https://github.com/example/SketchPrint</url>
+    <url type="readme">https://github.com/example/SketchPrint/blob/main/README.md</url>
+  </urls>
+  <content>
+    <workbench>
+      <classname>SketchPrintWorkbench</classname>
+      <icon>Resources/icons/SketchPrint.svg</icon>
+      <subdirectory>./</subdirectory>
+    </workbench>
+  </content>
+</package>
