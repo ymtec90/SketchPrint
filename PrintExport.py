@@ -2,6 +2,7 @@
 # Ferramenta para validação manifold, exportação em 3MF/STL e envio automático para fatiadores (PrusaSlicer, OrcaSlicer).
 
 import os
+import inspect
 import shutil
 import subprocess
 import sys
@@ -10,6 +11,14 @@ import FreeCADGui
 import Part
 import Mesh
 import MeshPart
+
+# Tenta usar __file__, se falhar, puxa o caminho pelo frame de execução
+try:
+    current_file = __file__
+except NameError:
+    current_file = inspect.getfile(inspect.currentframe())
+
+dir_path = os.path.dirname(os.path.abspath(current_file))
 
 
 def validate_manifold_solid(shape):
@@ -46,7 +55,7 @@ class PrintExportCommand:
 
     def GetResources(self):
         icon_path = os.path.join(
-            os.path.dirname(__file__),
+            dir_path,
             "Resources",
             "icons",
             "SketchPrint.svg"

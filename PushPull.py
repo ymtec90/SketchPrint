@@ -2,9 +2,18 @@
 # Ferramenta estilo SketchUp para extrusão rápida de sketches/faces com lógica automática de corte e adição.
 
 import os
+import inspect
 import FreeCAD
 import FreeCADGui
 import Part
+
+# Tenta usar __file__, se falhar, puxa o caminho pelo frame de execução
+try:
+    current_file = __file__
+except NameError:
+    current_file = inspect.getfile(inspect.currentframe())
+
+dir_path = os.path.dirname(os.path.abspath(current_file))
 
 
 class PushPullCommand:
@@ -19,7 +28,7 @@ class PushPullCommand:
 
     def GetResources(self):
         icon_path = os.path.join(
-            os.path.dirname(__file__),
+            dir_path,
             "Resources",
             "icons",
             "SketchPrint.svg"
