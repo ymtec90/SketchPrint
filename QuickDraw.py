@@ -67,7 +67,7 @@ class QuickDrawCommand:
 
     def GetResources(self):
         return {
-            'Pixmap': get_icon_path("SketchPrint.svg"),
+            'Pixmap': get_icon_path("QuickDraw.svg"),
             'MenuText': 'QuickDraw',
             'ToolTip': 'QuickDraw - Desenhar na Face',
             'CmdType': 'ForEdit'
@@ -127,4 +127,5 @@ class QuickDrawCommand:
 
 
 # Registra o comando no FreeCADGui
-FreeCADGui.addCommand("SketchPrint_QuickDraw", QuickDrawCommand())
+if hasattr(FreeCADGui, "addCommand"):
+    FreeCADGui.addCommand("SketchPrint_QuickDraw", QuickDrawCommand())

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- Planar Face Grid / Base Plane -->
+  <polygon points="2,14 12,14 17,21 7,21" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round" />
+  <!-- Drawn Sketch Line on Face -->
+  <path d="M 6,18 C 8,16 11,16 13,18" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  <!-- Stylized Pencil / Pen -->
+  <path d="M 18.5,2.5 L 21.5,5.5 L 11,16 L 7,17 L 8,13 Z" fill="#34D399" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <polygon points="7,17 8,13 11,16" fill="#38BDF8" />
+  <polygon points="7,17 9,15.5 8.5,14.5" fill="#FFFFFF" />
+</svg>

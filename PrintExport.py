@@ -48,7 +48,7 @@ class PrintExportCommand:
 
     def GetResources(self):
         return {
-            'Pixmap': get_icon_path("SketchPrint.svg"),
+            'Pixmap': get_icon_path("PrintExport.svg"),
             'MenuText': 'Export to Slicer',
             'ToolTip': 'Exportar objeto selecionado para STL e abrir automaticamente no PrusaSlicer',
             'CmdType': 'ForEdit'

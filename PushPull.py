@@ -55,7 +55,7 @@ class PushPullCommand:
 
     def GetResources(self):
         return {
-            'Pixmap': get_icon_path("SketchPrint.svg"),
+            'Pixmap': get_icon_path("PushPull.svg"),
             'MenuText': 'Push/Pull',
             'ToolTip': 'Empurrar/Puxar (Extrudar ou Cortar) a partir de um esboço selecionado',
             'CmdType': 'ForEdit'

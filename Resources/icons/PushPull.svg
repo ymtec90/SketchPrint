@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- Base 3D Block -->
+  <polygon points="3,15 12,11 21,15 12,19" fill="#38BDF8" fill-opacity="0.4" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <polygon points="3,15 12,19 12,22 3,18" fill="#0284C7" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <polygon points="21,15 12,19 12,22 21,18" fill="#0369A1" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <!-- Thick Upward Extrusion Arrow -->
+  <path d="M 12,2 L 7,7 L 10.2,7 L 10.2,14 L 13.8,14 L 13.8,7 L 17,7 Z" fill="#34D399" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+</svg>

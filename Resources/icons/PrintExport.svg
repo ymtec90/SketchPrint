@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- Print Bed / Plate -->
+  <line x1="2" y1="21" x2="22" y2="21" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+  <!-- Printed Layer / Part -->
+  <path d="M 5,16 L 19,16 L 19,21 L 5,21 Z" fill="#38BDF8" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <!-- Extruding Filament Line -->
+  <line x1="12" y1="11" x2="12" y2="16" stroke="#34D399" stroke-width="2" stroke-linecap="round" />
+  <!-- Hotend / Nozzle Body -->
+  <polygon points="8,2 16,2 16,7 13.5,11 10.5,11 8,7" fill="#34D399" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+  <!-- Nozzle Tip Accent -->
+  <polygon points="10.5,11 13.5,11 12,13" fill="#FFFFFF" />
+</svg>
