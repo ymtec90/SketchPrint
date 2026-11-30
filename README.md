@@ -1,146 +1,130 @@
 # SketchPrint Workbench para FreeCAD 🛠️🖨️
-*Versão 1.0.0*
 
-**SketchPrint** é uma extensão (Workbench) para o FreeCAD 1.1+ projetada para transformar a experiência de modelagem tridimensional, trazendo a agilidade e a fluidez do estilo Push/Pull consagrado pelo SketchUp diretamente para o ecossistema paramétrico do FreeCAD.
+> **Versão Atual (Estável):** `v1.0.0`  
+> **Próxima Versão (Em Desenvolvimento):** `v2.0.0` — *Pré-publicação (PRD e Arquitetura de Agentes concluídos)*  
+> **Licença:** LGPL-2.1-or-later | **Compatibilidade Alvo v2.0:** FreeCAD 1.0+ (Linux, macOS e Windows)
 
----
+O **SketchPrint** é um Workbench Open Source para **FreeCAD** que une a fluidez da **modelagem direta estilo SketchUp** (desenho em 2D/3D na viewport, divisão instantânea de faces, Push/Pull interativo e motor de inferência) à precisão das **curvas analíticas B-Rep do OpenCASCADE** e à ponte direta com fatiadores de impressão 3D.
 
-## Visão Geral
-
-A criação de peças físicas para impressão 3D em CADs paramétricos tradicionais frequentemente exige uma sequência repetitiva e burocrática de operações: selecionar um plano de trabalho, criar manualmente um esboço ancorado, alinhar a visualização da câmera, definir restrições, extrudar ou cortar material e, finalmente, exportar o arquivo para o fatiador.
-
-O **SketchPrint** foi desenvolvido para eliminar completamente o atrito operacional dessa cadeia. Ele unifica a criação geométrica e o envio para a manufatura aditiva em um fluxo contínuo e sem interrupções.
-
-### O Problema que o Addon Resolve
-1. **Redução drástica da quantidade de cliques**: A ferramenta **QuickDraw** permite selecionar qualquer face plana no modelo tridimensional e instanciar um esboço ancorado com alinhamento de câmera em um único comando.
-2. **Lógica booleana automática**: A ferramenta **Push/Pull** interpreta a intenção de projeto através da direção e do sinal do valor numérico inserido pelo usuário. Valores positivos geram extrusões unificadas por união booleana (`Part::Fuse`), enquanto valores negativos executam cortes booleanos precisos (`Part::Cut`) no sólido base ancorado.
-3. **Ponte direta para a fabricação aditiva**: A ferramenta **Export to Slicer** valida o objeto selecionado, gera uma malha STL limpa no diretório temporário do sistema e abre instantaneamente o **PrusaSlicer** em processo assíncrono via `subprocess.Popen`, sem travar a interface do FreeCAD.
+Na série **v2.0**, o SketchPrint amplia seu foco além de **makers e impressão 3D** para atender também **arquitetura, marcenaria e engenharia mecânica rápida**.
 
 ---
 
-## Filosofia Open-Source
+## 📊 Tracking da Atualização `v1.0.0` → `v2.0.0` (Pré-Publicação)
 
-O SketchPrint é fundado no compromisso inegociável com o software livre e o conhecimento aberto. Acreditamos que a soberania tecnológica do projetista e a liberdade de criação exigem ferramentas que pertençam integralmente à comunidade.
+> [!NOTE]
+> Este painel acompanha o progresso oficial antes da publicação da release **`v2.0.0`**. Todas as especificações funcionais, critérios de aceite e decisões técnicas estão documentados em [`docs/PRD.md`](docs/PRD.md).
 
-Ao unir o poder do **FreeCAD** (modelador paramétrico de código aberto de classe mundial) com o **PrusaSlicer** (fatiador líder de mercado baseado em código aberto), o SketchPrint estabelece uma esteira de modelagem e fabricação digital 100% livre de licenças proprietárias, formatos fechados ou assinaturas por software.
+### Visão Geral de Progresso
 
-Todo o ecossistema funciona de maneira transparente, auditável e extensível pela comunidade global de desenvolvedores e entusiastas da impressão 3D.
+| Fase | Descrição | Status | Referência |
+| :--- | :--- | :---: | :--- |
+| **Fase 0 — Descoberta & PRD** | Entrevista de produto, definição de arquitetura B-Rep direta, inferência, VCB e requisitos `RF-001`..`RF-024` / `RNF-001`..`RNF-010` | ✅ Concluído | [`docs/PRD.md`](docs/PRD.md) |
+| **Fase 0.5 — Agentes & Skills** | Desdobramento do PRD em regras (`AGENTS.md`), 6 skills técnicas e plugin de 5 subagentes especialistas Antigravity/Gemini | ✅ Concluído | [`AGENTS.md`](AGENTS.md) |
+| **M1 — Fundação & Inferência** | Estrutura `sketchprint/`, `InteractiveTool`, `OverlayManager` Coin3D, `SnapEngine` completo, `VCB` (`FreeCAD.Units` + *Post-Adjust*) e `shortcut_filter` | ⬜ Não iniciado | [Seção 12 (M1)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+| **M2 — Desenho Direto B-Rep** | `SketchPrint::Solid`, auto-fechamento de loops, *face imprinting/splitting*, Selecionar, Linha (`L`), Retângulo (`R`), Retângulo Rotacionado, Círculo (`C`) e Arco (`A`) analíticos, Polígono, Offset (`F`) | ⬜ Não iniciado | [Seção 12 (M2)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+| **M3 — Push/Pull & Edição Core** | Push/Pull interativo 3D (`P`, arraste ao vivo, furo passante automático, duplo clique, `Ctrl`), Borracha (`E`, cura coplanar + `Shift`), Mover/Copiar (`M` com `*N` e `/N`) | ⬜ Não iniciado | [Seção 12 (M3)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+| **M4 — Transformações & Booleanas** | Rotacionar/Copiar (`Q`), Escalar (`S` com 26 alças e espelho `-1`), Follow Me, Chanfro/Fillet rápido, Booleanas entre Grupos/Sólidos | ⬜ Não iniciado | [Seção 12 (M4)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+| **M5 — Organização, Guias & Acabamento** | Grupos, Componentes (`App::Link`), edição *in-place*, Trena (`T` + rescale), Transferidor, Cotas 3D, Balde de Tinta (`B`), Tags e Entity Info | ⬜ Não iniciado | [Seção 12 (M5)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+| **M6 — Fabricação, QA & Release** | Export to Slicer multiplataforma (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura), `3MF`/`STL`/`STEP`, Validador *Manifold*, `QuickSketch` bridge, preset *SketchUp Navigation*, i18n, `package.xml` `2.0.0` | ⬜ Não iniciado | [Seção 12 (M6)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+
+### O Que Muda da `v1.0.0` para a `v2.0.0`
+
+| Capacidade | `v1.0.0` (Atual na `main`) | `v2.0.0` (Alvo em Construção) |
+| :--- | :--- | :--- |
+| **Paradigma de Modelagem** | `Sketcher` + `Part::Extrusion` + `Part::Fuse`/`Cut` encadeados | **Modelagem Direta B-Rep** (OpenCASCADE) com árvore enxuta e `Undo/Redo` atômico |
+| **Desenho 2D / Superfície** | `QuickDraw` abre o Sketcher em face plana | **Desenho direto na viewport**: Linha, Retângulo, Retângulo Rotacionado, Círculo/Arco analíticos, Polígono, Offset + *face splitting* automático (+ `QuickSketch` bridge) |
+| **Push/Pull** | Diálogo modal (`QInputDialog`) sobre Sketch selecionado | **Arraste 3D em tempo real**, preview Coin3D, furo passante automático, duplo clique e `Ctrl` para nova face |
+| **Snapping & Medidas** | Sem motor de inferência próprio ou VCB | **Motor de Inferência completo** (Endpoint, Midpoint, On Edge/Face, Paralelo/Perp/Tangente, travas `Shift`/Setas) + **VCB** (`FreeCAD.Units` + ajuste pós-operação) |
+| **Organização & Montagem** | Sólidos individuais na árvore | **Contexto Ativo**, **Grupos**, **Componentes (`App::Link`)**, **Tags** e **Materiais por face** |
+| **Ferramentas Extras** | Apenas QuickDraw, PushPull, Export | **Mover/Copiar (`*N`, `/N`), Rotacionar, Escalar (26 alças), Follow Me, Borracha, Fillet/Chanfro, Booleanas, Trena, Transferidor, Cotas 3D** |
+| **Fabricação & Slicers** | STL temporário em `/tmp` -> `prusa-slicer` | **Validador *Manifold***, exportação **`3MF`/`STL`/`STEP`**, perfis configuráveis (**PrusaSlicer, OrcaSlicer, Bambu Studio, Cura**) em **Linux, macOS e Windows** |
+
+### Checklist Detalhado Pré-Publicação (`v2.0.0`)
+
+- [x] **Pré-Desenvolvimento**: Elaborar PRD completo de Produto e Arquitetura em [`docs/PRD.md`](docs/PRD.md)
+- [x] **Pré-Desenvolvimento**: Desdobrar PRD em regras (`AGENTS.md`), 6 skills (`.agents/skills/`) e 5 subagentes (`.agents/plugins/sketchprint-agents/`)
+- [ ] **M1**: Estruturar pacote `sketchprint/`, `InteractiveTool`, `OverlayManager`, `SnapEngine`, `VCB` + `shortcut_filter` e testes `test_vcb_parser.py`
+- [ ] **M2**: Implementar `SketchPrint::Solid`, *face imprinting/splitting*, auto-loop e ferramentas de desenho (`RF-001`..`RF-008`) + `test_brep_imprinting.py`
+- [ ] **M3**: Implementar `Push/Pull` interativo (`RF-009`), `Borracha` com cura coplanar (`RF-014`) e `Mover/Copiar` (`RF-010`) + `test_push_pull.py`
+- [ ] **M4**: Implementar `Rotacionar` (`RF-011`), `Escalar` (`RF-012`), `Follow Me` (`RF-013`), `Chanfro/Fillet` (`RF-015`) e `Booleanas` (`RF-016`) + `test_transforms_booleans.py`
+- [ ] **M5**: Implementar `Grupos`/`Componentes` (`App::Link`), `Trena`, `Transferidor`, `Cotas 3D`, `Balde de Tinta`, `Tags` e `Entity Info` (`RF-017`..`RF-022`) + `test_components_tags.py`
+- [ ] **M6**: Implementar `Export to Slicer` multiplataforma, `3MF`/`STL`/`STEP`, `Validador Manifold` (`RF-023`), `QuickSketch` bridge (`RF-024`), preset *SketchUp Navigation*, i18n (`pt_BR`/`en_US`), atualizar `package.xml` para `2.0.0` e rodar QA nas 3 plataformas
 
 ---
 
-## Guia de Instalação (Linux)
+## 🤖 Desenvolvimento Assistido por Agentes (Antigravity / Gemini)
 
-Para instalar e utilizar o **SketchPrint** no seu ambiente Linux, siga as instruções detalhadas a seguir.
+O repositório já está estruturado para desenvolvimento e revisão assistida por agentes de IA no padrão **Antigravity / Gemini**:
 
-### Requisitos de Sistema
-- **FreeCAD**: Versão 1.1 ou superior.
-- **Python**: Versão 3.10 ou superior.
-- **Fatiador (Recomendado)**: PrusaSlicer instalado no sistema.
+- **[`AGENTS.md`](AGENTS.md)**: regras permanentes do projeto, invariantes de arquitetura B-Rep/Coin3D/PySide6 e definição de pronto.
+- **Skills de Domínio (`.agents/skills/`)**:
+  - [`brep-direct-modeling`](.agents/skills/brep-direct-modeling/SKILL.md) — algoritmos OpenCASCADE (imprinting, Push/Pull, furo passante, healing, Follow Me).
+  - [`coin3d-inference-engine`](.agents/skills/coin3d-inference-engine/SKILL.md) — `SnapEngine`, `SpatialIndex`, travas `Shift`/setas e `OverlayManager`.
+  - [`vcb-and-interactive-tools`](.agents/skills/vcb-and-interactive-tools/SKILL.md) — gramática da VCB (`FreeCAD.Units`), `PostAdjust`, `InteractiveTool` e atalhos isolados.
+  - [`groups-components-context`](.agents/skills/groups-components-context/SKILL.md) — `SketchPrint::Solid`, Grupos, Componentes (`App::Link`), Tags e `FaceMaterials`.
+  - [`slicer-export-validation`](.agents/skills/slicer-export-validation/SKILL.md) — validador *manifold*, `3MF`/`STL`/`STEP` e descoberta multiplataforma de slicers.
+  - [`freecad-headless-testing`](.agents/skills/freecad-headless-testing/SKILL.md) — suíte de testes automatizados via `FreeCADCmd`.
+- **Plugin de Subagentes (`.agents/plugins/sketchprint-agents/`)**:
+  - `sketchprint-geometry-engineer`
+  - `sketchprint-viewport-engineer`
+  - `sketchprint-tools-engineer`
+  - `sketchprint-ui-export-engineer`
+  - `sketchprint-qa-reviewer`
 
-### Passo 1: Localizar o Diretório `Mod` do FreeCAD
-No sistema operacional Linux, o FreeCAD armazena os workbenches e addons do usuário na pasta de módulos do perfil local. Dependendo da sua distribuição e do método de instalação do FreeCAD, o diretório principal estará localizado em:
+---
 
-```bash
-~/.local/share/FreeCAD/Mod/
-```
+## 📦 Instalação e Uso da Versão Atual (`v1.0.0`)
 
-Ou, em instalações legadas:
+Enquanto os milestones da `v2.0.0` estão em desenvolvimento, a branch `main` mantém a **v1.0.0** operacional com três comandos rápidos (`QuickDraw`, `Push/Pull` e `Export to Slicer`).
 
-```bash
-~/.FreeCAD/Mod/
-```
+### Requisitos (`v1.0.0`)
+- **FreeCAD**: 1.1+ (ou 1.0+ com PySide6/PySide2)
+- **Python**: 3.10+
+- **Fatiador**: PrusaSlicer (ou fallback para aplicativo padrão do sistema)
 
-### Passo 2: Clonar o Repositório
-Abra o seu terminal e navegue até a pasta de módulos do FreeCAD:
+### Instalação via Terminal
 
-```bash
-cd ~/.local/share/FreeCAD/Mod/
-```
+Localize o diretório `Mod` do seu usuário no FreeCAD:
+- **Linux**: `~/.local/share/FreeCAD/Mod/` (ou `~/.FreeCAD/Mod/` em instalações legadas)
+- **macOS**: `~/Library/Application Support/FreeCAD/Mod/`
+- **Windows**: `%APPDATA%\FreeCAD\Mod\`
 
-Clone o repositório oficial do SketchPrint diretamente para a pasta `Mod`:
-
-```bash
-git clone https://github.com/example/SketchPrint.git SketchPrint
-```
-
-Caso você já possua a pasta do repositório em outro local do seu disco rígido (por exemplo, na sua pasta de projetos), você pode criar um link simbólico para facilitar o desenvolvimento:
+Exemplo (Linux/macOS):
 
 ```bash
 mkdir -p ~/.local/share/FreeCAD/Mod
+cd ~/.local/share/FreeCAD/Mod
+git clone https://github.com/ymtec90/SketchPrint.git SketchPrint
+```
+
+Para desenvolvimento local via link simbólico:
+
+```bash
 ln -s /caminho/para/o/seu/repositorio/SketchPrint ~/.local/share/FreeCAD/Mod/SketchPrint
 ```
 
-### Passo 3: Inicialização no FreeCAD
-Após clonar ou vincular o repositório, abra o FreeCAD. O workbench **SketchPrint** estará disponível imediatamente no menu seletor de bancadas de trabalho e no Gerenciador de Addons.
+Reinicie o FreeCAD e selecione o workbench **SketchPrint** no seletor de bancadas.
+
+### Ferramentas Disponíveis na `v1.0.0`
+
+1. **QuickDraw** ([`QuickDraw.py`](QuickDraw.py)): selecione uma face plana (ou nada para usar o plano XY) e clique em **QuickDraw** para criar um `Sketcher::SketchObject` ancorado (`FlatFace`) e entrar direto no modo de edição.
+2. **Push/Pull** ([`PushPull.py`](PushPull.py)): selecione um `Sketcher::SketchObject`, clique em **Push/Pull** e informe a distância (mm). Valores positivos executam `Part::Extrusion` + `Part::Fuse`; valores negativos executam corte booleano (`Part::Cut`) no sólido base.
+3. **Export to Slicer** ([`PrintExport.py`](PrintExport.py)): selecione o sólido finalizado e clique em **Export to Slicer** para exportar `sketchprint_export.stl` no diretório temporário e abrir o **PrusaSlicer** de forma assíncrona.
 
 ---
 
-## Manual de Uso Detalhado
+## 🤝 Como Contribuir
 
-O SketchPrint é composto por três ferramentas principais projetadas para agir em sequência lógica.
+Contribuições para implementar os milestones da **v2.0.0** são muito bem-vindas!
 
-### 1. 🎨 QuickDraw (Desenho Rápido em Face)
-A ferramenta QuickDraw elimina os passos intermediários da criação de esboços paramétricos em superfícies tridimensionais.
-
-#### Como Utilizar:
-1. No ambiente 3D do FreeCAD, selecione a face plana onde deseja desenhar a nova geometria.
-2. Clique no ícone do **QuickDraw** na barra de ferramentas ou no menu SketchPrint.
-3. O addon criará automaticamente um objeto `Sketcher::SketchObject` ancorado à face através de `AttachmentSupport` com o modo de mapeamento `FlatFace`.
-4. Caso nenhuma face esteja selecionada, o QuickDraw criará o esboço no plano XY de origem por padrão.
-5. O FreeCAD ativará imediatamente o modo de edição do esboço para que você desenhe os perfis geométricos desejados.
+1. Leia [`docs/PRD.md`](docs/PRD.md) e [`AGENTS.md`](AGENTS.md) para alinhar-se à arquitetura B-Rep direta.
+2. Faça um Fork do repositório e crie uma branch para o milestone/feature (`git checkout -b feat/m1-vcb-inference`).
+3. Inclua testes headless (`FreeCADCmd`) em `tests/` cobrindo os critérios de aceite do `RF-xxx` correspondente.
+4. Atualize o checklist de tracking neste `README.md` quando concluir um entregável e abra seu Pull Request.
 
 ---
 
-### 2. 🚜 Push/Pull (Empurrar / Puxar Dinâmico)
-A ferramenta Push/Pull simula a modelagem direta e intuitiva de empurrar e puxar volumes a partir de esboços selecionados.
+## 📄 Licença
 
-#### Como Utilizar:
-1. Selecione na árvore de modelos ou na viewport o objeto `Sketcher::SketchObject` contendo o perfil geométrico fechado.
-2. Acione o comando **Push/Pull**.
-3. Uma janela de diálogo simples (`QInputDialog.getDouble`) solicitará a entrada do valor numérico para a **Distância (mm)**.
-4. **Adição de Material (Valor Positivo, ex: `15.0`)**:
-   - O comando cria uma extrusão (`Part::Extrusion`) na direção da Normal do esboço.
-   - Em seguida, identifica o sólido base ancorado ao sketch e executa uma União Booleana (`Part::Fuse`), fundindo o novo volume ao sólido original de forma estanque e paramétrica.
-   - O repositório de visualização oculta o esboço e o sólido base original, exibindo unicamente a peça unificada gerada pelo `Part::Fuse`.
-5. **Corte de Material (Valor Negativo, ex: `-10.0`)**:
-   - O comando gera uma extrusão com valor absoluto no sentido inverso (para dentro da peça).
-   - Identifica automaticamente o sólido base através de `sketch.AttachmentSupport[0][0]` e executa um Corte Booleano (`Part::Cut`), subtraindo o volume interno.
-   - A árvore de visualização oculta a extrusão intermediária, o esboço e a peça base original, exibindo apenas a peça resultante com o corte efetuado.
-
----
-
-### 3. 🖨️ Export to Slicer (One-Click 3D Print Bridge)
-A ferramenta Export to Slicer realiza a transição contínua da modelagem para a preparação de fatiamento.
-
-#### Como Utilizar:
-1. Selecione a peça 3D finalizada na árvore de objetos do FreeCAD.
-2. Clique no botão **Export to Slicer**.
-3. O comando valida a presença da propriedade de geometria 3D (`Shape`).
-4. Utiliza o módulo `Mesh` do FreeCAD para exportar silenciosamente a geometria em formato STL de alta definição para o arquivo temporário `sketchprint_export.stl` na pasta `/tmp` do sistema.
-5. Invoca assincronamente o executável do **PrusaSlicer** através da biblioteca `subprocess.Popen`, enviando o arquivo STL gerado como argumento.
-6. A interface gráfica do FreeCAD permanece totalmente livre e responsiva durante a abertura e operação do fatiador.
-
----
-
-## Roadmap e Contribuição
-
-O desenvolvimento do SketchPrint é mantido ativamente pela comunidade open-source. Planejamos expandir as capacidades do workbench nas próximas versões.
-
-### Próximos Passos (Roadmap 1.1+)
-- **Detecção automática de perfis múltiplos**: Suporte a extrusões de esboços com múltiplos contornos concêntricos e ilhas internas.
-- **Preview interativo na Viewport**: Manipulador numérico na tela para arrastar a distância de extrusão com feedback visual em tempo real.
-- **Suporte a perfis de fatiadores configuráveis**: Permissão para definir parâmetros personalizados de linha de comando para PrusaSlicer, OrcaSlicer e Bambu Studio através das Preferências do FreeCAD.
-
-### Como Contribuir
-Contribuições são extremamente bem-vindas! Se você deseja relatar bugs, sugerir novas funcionalidades ou enviar código:
-1. Faça um Fork do repositório no GitHub.
-2. Crie uma branch para a sua funcionalidade (`git checkout -b feature/minha-funcionalidade`).
-3. Faça o commit das suas alterações respeitando os padrões de estilo do projeto.
-4. Abra um Pull Request detalhado descrevendo as melhorias implementadas.
-
----
-
-## Licença
-
-Este projeto é software livre, distribuído sob a licença **LGPL-2.1-or-later**. Consulte o manifesto `package.xml` para obter mais detalhes sobre autoria e termos de uso.
-
+Este projeto é software livre, distribuído sob a licença **LGPL-2.1-or-later**. Consulte [`LICENSE`](LICENSE) e [`package.xml`](package.xml) para mais detalhes.

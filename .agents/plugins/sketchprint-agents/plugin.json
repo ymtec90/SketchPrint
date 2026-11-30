@@ -1,0 +1,16 @@
+{
+  "name": "sketchprint-agents",
+  "displayName": "SketchPrint Engineering Agents",
+  "description": "Time de subagentes especialistas para implementar, revisar e testar o Workbench SketchPrint v2.0 (Modelagem Direta B-Rep estilo SketchUp para FreeCAD 1.0+).",
+  "version": "1.0.0",
+  "author": {
+    "name": "SketchPrint Contributors",
+    "url": "https://github.com/ymtec90/SketchPrint"
+  },
+  "repository": "https://github.com/ymtec90/SketchPrint",
+  "suggestedPrompts": [
+    "Implementar o Milestone M1 (VCB parser, SnapEngine e base InteractiveTool) conforme docs/PRD.md",
+    "Projetar e testar o algoritmo de Push/Pull com furo passante automatico em sketchprint/geometry/",
+    "Revisar a conformidade de um PR ou modulo contra os requisitos RF-xxx e RNF-xxx de docs/PRD.md"
+  ]
+}
