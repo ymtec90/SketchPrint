@@ -6,6 +6,10 @@ from typing import Any, Optional
 
 from sketchprint.core.shortcut_filter import RouterAction, RouterActionType, ViewportShortcutFilter
 from sketchprint.tools.base_tool import ToolManager
+from sketchprint.tools.curve_tools import ArcTool, CircleTool, PolygonTool
+from sketchprint.tools.line_tool import LineTool
+from sketchprint.tools.offset_tool import OffsetTool
+from sketchprint.tools.rect_tools import RectangleTool, RotatedRectangleTool
 from sketchprint.tools.select_tool import SelectTool
 from sketchprint.ui.vcb_widget import VCBWidget
 
@@ -25,6 +29,16 @@ class WorkbenchController:
         self.vcb_widget = VCBWidget(on_commit=self._handle_vcb_widget_commit)
         self.tool_manager = ToolManager(vcb_widget=self.vcb_widget, status_cb=self._show_status)
         self.tool_manager.register_tool("select", lambda: SelectTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("line", lambda: LineTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("rectangle", lambda: RectangleTool(status_cb=self._show_status))
+        self.tool_manager.register_tool(
+            "rotated_rectangle", lambda: RotatedRectangleTool(status_cb=self._show_status)
+        )
+        self.tool_manager.register_tool("circle", lambda: CircleTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("arc", lambda: ArcTool(mode="2pt", status_cb=self._show_status))
+        self.tool_manager.register_tool("arc_3pt", lambda: ArcTool(mode="3pt", status_cb=self._show_status))
+        self.tool_manager.register_tool("polygon", lambda: PolygonTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("offset", lambda: OffsetTool(status_cb=self._show_status))
         self.shortcut_filter = ViewportShortcutFilter(
             on_action=self._handle_shortcut_action,
             has_vcb_buffer=self.tool_manager.has_vcb_buffer,

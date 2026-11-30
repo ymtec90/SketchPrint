@@ -184,11 +184,12 @@ class InteractiveTool:
         raise VCBParseError("Start an operation before committing a VCB value")
 
     def _execute_commit(self, params: Any) -> Any:
+        has_custom_rollback = type(self).rollback_operation is not InteractiveTool.rollback_operation
         session = PostAdjustSession(
             doc=self.doc,
             name=self.transaction_name,
             apply_fn=self.apply_operation,
-            rollback_fn=self.rollback_operation,
+            rollback_fn=self.rollback_operation if has_custom_rollback else None,
             tx_manager=self.tx_manager,
         )
         try:
