@@ -21,7 +21,7 @@ Na série **v2.0**, o SketchPrint amplia seu foco além de **makers e impressão
 | :--- | :--- | :---: | :--- |
 | **Fase 0 — Descoberta & PRD** | Entrevista de produto, definição de arquitetura B-Rep direta, inferência, VCB e requisitos `RF-001`..`RF-024` / `RNF-001`..`RNF-010` | ✅ Concluído | [`docs/PRD.md`](docs/PRD.md) |
 | **Fase 0.5 — Agentes & Skills** | Desdobramento do PRD em regras (`AGENTS.md`), 6 skills técnicas e plugin de 5 subagentes especialistas Antigravity/Gemini | ✅ Concluído | [`AGENTS.md`](AGENTS.md) |
-| **M1 — Fundação & Inferência** | Estrutura `sketchprint/`, `InteractiveTool`, `OverlayManager` Coin3D, `SnapEngine` completo, `VCB` (`FreeCAD.Units` + *Post-Adjust*) e `shortcut_filter` | ⬜ Não iniciado | [Seção 12 (M1)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+| **M1 — Fundação & Inferência** | Estrutura `sketchprint/`, `InteractiveTool`, `OverlayManager` Coin3D, `SnapEngine` completo, `VCB` (`FreeCAD.Units` + *Post-Adjust*) e `shortcut_filter` | ✅ Concluído | [Seção 12 (M1)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
 | **M2 — Desenho Direto B-Rep** | `SketchPrint::Solid`, auto-fechamento de loops, *face imprinting/splitting*, Selecionar, Linha (`L`), Retângulo (`R`), Retângulo Rotacionado, Círculo (`C`) e Arco (`A`) analíticos, Polígono, Offset (`F`) | ⬜ Não iniciado | [Seção 12 (M2)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
 | **M3 — Push/Pull & Edição Core** | Push/Pull interativo 3D (`P`, arraste ao vivo, furo passante automático, duplo clique, `Ctrl`), Borracha (`E`, cura coplanar + `Shift`), Mover/Copiar (`M` com `*N` e `/N`) | ⬜ Não iniciado | [Seção 12 (M3)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
 | **M4 — Transformações & Booleanas** | Rotacionar/Copiar (`Q`), Escalar (`S` com 26 alças e espelho `-1`), Follow Me, Chanfro/Fillet rápido, Booleanas entre Grupos/Sólidos | ⬜ Não iniciado | [Seção 12 (M4)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
@@ -44,7 +44,7 @@ Na série **v2.0**, o SketchPrint amplia seu foco além de **makers e impressão
 
 - [x] **Pré-Desenvolvimento**: Elaborar PRD completo de Produto e Arquitetura em [`docs/PRD.md`](docs/PRD.md)
 - [x] **Pré-Desenvolvimento**: Desdobrar PRD em regras (`AGENTS.md`), 6 skills (`.agents/skills/`) e 5 subagentes (`.agents/plugins/sketchprint-agents/`)
-- [ ] **M1**: Estruturar pacote `sketchprint/`, `InteractiveTool`, `OverlayManager`, `SnapEngine`, `VCB` + `shortcut_filter` e testes `test_vcb_parser.py`
+- [x] **M1**: Estruturar pacote `sketchprint/`, `InteractiveTool`, `OverlayManager`, `SnapEngine`, `VCB` + `shortcut_filter` e testes `test_vcb_parser.py`
 - [ ] **M2**: Implementar `SketchPrint::Solid`, *face imprinting/splitting*, auto-loop e ferramentas de desenho (`RF-001`..`RF-008`) + `test_brep_imprinting.py`
 - [ ] **M3**: Implementar `Push/Pull` interativo (`RF-009`), `Borracha` com cura coplanar (`RF-014`) e `Mover/Copiar` (`RF-010`) + `test_push_pull.py`
 - [ ] **M4**: Implementar `Rotacionar` (`RF-011`), `Escalar` (`RF-012`), `Follow Me` (`RF-013`), `Chanfro/Fillet` (`RF-015`) e `Booleanas` (`RF-016`) + `test_transforms_booleans.py`

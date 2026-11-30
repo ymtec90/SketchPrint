@@ -1,0 +1,159 @@
+"""Workbench lifecycle coordinator for SketchPrint v2.0."""
+
+from __future__ import annotations
+
+from typing import Any, Optional
+
+from sketchprint.core.shortcut_filter import RouterAction, RouterActionType, ViewportShortcutFilter
+from sketchprint.tools.base_tool import ToolManager
+from sketchprint.tools.select_tool import SelectTool
+from sketchprint.ui.vcb_widget import VCBWidget
+
+
+class WorkbenchController:
+    """Coordinates ToolManager, VCBWidget, and ViewportShortcutFilter for the workbench."""
+
+    def __init__(self) -> None:
+        self.vcb_widget: Optional[VCBWidget] = None
+        self.tool_manager: Optional[ToolManager] = None
+        self.shortcut_filter: Optional[ViewportShortcutFilter] = None
+        self._active: bool = False
+
+    def _ensure_initialized(self) -> None:
+        if self.tool_manager is not None:
+            return
+        self.vcb_widget = VCBWidget(on_commit=self._handle_vcb_widget_commit)
+        self.tool_manager = ToolManager(vcb_widget=self.vcb_widget, status_cb=self._show_status)
+        self.tool_manager.register_tool("select", lambda: SelectTool(status_cb=self._show_status))
+        self.shortcut_filter = ViewportShortcutFilter(
+            on_action=self._handle_shortcut_action,
+            has_vcb_buffer=self.tool_manager.has_vcb_buffer,
+            is_tool_active=lambda: self.tool_manager.active_tool is not None,
+            does_tool_accept_vcb=lambda: bool(
+                self.tool_manager.active_tool and self.tool_manager.active_tool.accepts_vcb
+            ),
+        )
+
+    def _handle_vcb_widget_commit(self, text: str) -> None:
+        if self.tool_manager is None:
+            return
+        action = RouterAction(RouterActionType.VCB_COMMIT, payload=text)
+        self.tool_manager.handle_router_action(action, doc=self._active_doc(), scene_graph=self._active_scene_graph())
+
+    def _handle_shortcut_action(self, action: RouterAction) -> bool:
+        if self.tool_manager is None:
+            return False
+        return self.tool_manager.handle_router_action(
+            action,
+            doc=self._active_doc(),
+            scene_graph=self._active_scene_graph(),
+        )
+
+    @staticmethod
+    def _active_doc() -> Any:
+        try:
+            import FreeCAD  # type: ignore
+
+            return getattr(FreeCAD, "ActiveDocument", None)
+        except Exception:
+            return None
+
+    @staticmethod
+    def _active_scene_graph() -> Any:
+        try:
+            import FreeCAD  # type: ignore
+
+            if not getattr(FreeCAD, "GuiUp", False):
+                return None
+            import FreeCADGui  # type: ignore
+
+            gdoc = getattr(FreeCADGui, "ActiveDocument", None)
+            view = getattr(gdoc, "ActiveView", None) if gdoc is not None else None
+            if view is not None and hasattr(view, "getSceneGraph"):
+                return view.getSceneGraph()
+        except Exception:
+            pass
+        return None
+
+    @staticmethod
+    def _main_window() -> Any:
+        try:
+            import FreeCAD  # type: ignore
+
+            if not getattr(FreeCAD, "GuiUp", False):
+                return None
+            import FreeCADGui  # type: ignore
+
+            return FreeCADGui.getMainWindow()
+        except Exception:
+            return None
+
+    @staticmethod
+    def _viewport_widget() -> Any:
+        try:
+            import FreeCAD  # type: ignore
+
+            if not getattr(FreeCAD, "GuiUp", False):
+                return None
+            import FreeCADGui  # type: ignore
+
+            mw = FreeCADGui.getMainWindow()
+            if mw is None:
+                return None
+            mdi = mw.centralWidget()
+            if mdi is not None and hasattr(mdi, "activeSubWindow"):
+                sub = mdi.activeSubWindow()
+                if sub is not None:
+                    return sub.widget()
+        except Exception:
+            pass
+        return None
+
+    def _show_status(self, message: str) -> None:
+        try:
+            mw = self._main_window()
+            if mw is not None and hasattr(mw, "statusBar"):
+                mw.statusBar().showMessage(message, 4000)
+        except Exception:
+            pass
+
+    def on_workbench_activated(self) -> None:
+        self._ensure_initialized()
+        self._active = True
+        mw = self._main_window()
+        if self.vcb_widget is not None and mw is not None:
+            self.vcb_widget.attach_to_status_bar(mw)
+        vp = self._viewport_widget()
+        if self.shortcut_filter is not None and vp is not None:
+            self.shortcut_filter.install_on_viewport(vp)
+
+    def on_workbench_deactivated(self) -> None:
+        self._active = False
+        if self.shortcut_filter is not None:
+            self.shortcut_filter.remove_from_viewport()
+        if self.tool_manager is not None:
+            self.tool_manager.deactivate_current()
+        mw = self._main_window()
+        if self.vcb_widget is not None and mw is not None:
+            self.vcb_widget.detach_from_status_bar(mw)
+
+    def activate_tool(self, tool_id: str) -> bool:
+        self._ensure_initialized()
+        if self.tool_manager is None:
+            return False
+        tool = self.tool_manager.activate_tool(
+            tool_id,
+            doc=self._active_doc(),
+            scene_graph=self._active_scene_graph(),
+        )
+        return tool is not None
+
+
+_CONTROLLER_SINGLETON: Optional[WorkbenchController] = None
+
+
+def get_workbench_controller() -> WorkbenchController:
+    global _CONTROLLER_SINGLETON
+    if _CONTROLLER_SINGLETON is None:
+        _CONTROLLER_SINGLETON = WorkbenchController()
+    return _CONTROLLER_SINGLETON
