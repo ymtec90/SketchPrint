@@ -13,9 +13,9 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
     def Initialize(self):
         """Inicializado quando o FreeCAD carrega o Workbench."""
         import QuickDraw
-        import PushPull
         import PrintExport
         from sketchprint.tools.select_tool import SelectCommand
+        from sketchprint.tools.eraser_tool import EraserCommand
         from sketchprint.tools.line_tool import LineCommand
         from sketchprint.tools.rect_tools import RectangleCommand, RotatedRectangleCommand
         from sketchprint.tools.curve_tools import (
@@ -25,9 +25,12 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
             PolygonCommand,
         )
         from sketchprint.tools.offset_tool import OffsetCommand
+        from sketchprint.tools.push_pull_tool import PushPullCommand
+        from sketchprint.tools.transform_tools import MoveCommand
 
         commands_to_register = {
             "SketchPrint_Select": SelectCommand(),
+            "SketchPrint_Eraser": EraserCommand(),
             "SketchPrint_Line": LineCommand(),
             "SketchPrint_Rectangle": RectangleCommand(),
             "SketchPrint_RotatedRectangle": RotatedRectangleCommand(),
@@ -36,13 +39,15 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
             "SketchPrint_Arc3Pt": Arc3PtCommand(),
             "SketchPrint_Polygon": PolygonCommand(),
             "SketchPrint_Offset": OffsetCommand(),
+            "SketchPrint_PushPull": PushPullCommand(),
+            "SketchPrint_Move": MoveCommand(),
         }
         existing = set(FreeCADGui.listCommands())
         for cmd_name, cmd_obj in commands_to_register.items():
             if cmd_name not in existing:
                 FreeCADGui.addCommand(cmd_name, cmd_obj)
 
-        select_cmds = ["SketchPrint_Select"]
+        select_cmds = ["SketchPrint_Select", "SketchPrint_Eraser"]
         draw_cmds = [
             "SketchPrint_Line",
             "SketchPrint_Rectangle",
@@ -53,16 +58,20 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
             "SketchPrint_Polygon",
             "SketchPrint_Offset",
         ]
+        edit_cmds = [
+            "SketchPrint_PushPull",
+            "SketchPrint_Move",
+        ]
         legacy_cmds = [
             "SketchPrint_QuickDraw",
-            "SketchPrint_PushPull",
             "SketchPrint_PrintExport",
         ]
 
         self.appendToolbar("SketchPrint - Selecao", select_cmds)
         self.appendToolbar("SketchPrint - Desenho", draw_cmds)
+        self.appendToolbar("SketchPrint - Edicao 3D", edit_cmds)
         self.appendToolbar("SketchPrint", legacy_cmds)
-        self.appendMenu("SketchPrint", select_cmds + draw_cmds + legacy_cmds)
+        self.appendMenu("SketchPrint", select_cmds + draw_cmds + edit_cmds + legacy_cmds)
 
     def Activated(self):
         """Chamado quando o usuário entra no Workbench SketchPrint."""

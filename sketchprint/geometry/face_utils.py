@@ -376,3 +376,64 @@ def map_faces_by_geometry(
         if best_oi is not None:
             mapping[ni] = best_oi
     return mapping
+
+
+def get_outward_face_normal(face: Any, parent_solid: Any = None) -> Any:
+    """Return unit outward normal of planar face (verified against parent_solid interior)."""
+    _, normal = get_face_plane(face)
+    if parent_solid is None:
+        return normal
+    sample_pt = _sample_point_on_face(face)
+    diag = float(getattr(face.BoundBox, "DiagonalLength", 10.0))
+    eps = min(0.05, max(1e-3, diag * 1e-4))
+    try:
+        plus_in = bool(parent_solid.isInside(sample_pt + normal * eps, 1e-6, False))
+        minus_in = bool(parent_solid.isInside(sample_pt - normal * eps, 1e-6, False))
+        if plus_in and not minus_in:
+            return normal * -1.0
+    except Exception:
+        pass
+    return normal
+
+
+def find_opposite_parallel_face(
+    solid: Any,
+    face_index: int,
+    tol: float = COPLANAR_TOL,
+) -> Optional[Tuple[int, float]]:
+    """Find nearest opposite parallel planar face along -outward_normal of face_index."""
+    faces = list(getattr(solid, "Faces", []))
+    if face_index < 0 or face_index >= len(faces):
+        raise IndexError(f"Face index {face_index} out of range")
+    target = faces[face_index]
+    if not is_planar_face(target):
+        raise NonPlanarFaceError("Target face is not planar")
+
+    origin, _ = get_face_plane(target)
+    out_n = get_outward_face_normal(target, solid)
+    sample_pt = _sample_point_on_face(target)
+
+    best_idx: Optional[int] = None
+    best_depth = float("inf")
+    for idx, other in enumerate(faces):
+        if idx == face_index or not is_planar_face(other):
+            continue
+        other_orig, _ = get_face_plane(other)
+        other_n = get_outward_face_normal(other, solid)
+        if other_n.dot(out_n) > -1.0 + tol:
+            continue
+        depth = float((origin - other_orig).dot(out_n))
+        if depth <= VERTEX_TOL:
+            continue
+        projected = sample_pt - out_n * depth
+        try:
+            if other.isInside(projected, max(VERTEX_TOL, 1e-3), True):
+                if depth < best_depth:
+                    best_depth = depth
+                    best_idx = idx
+        except Exception:
+            continue
+
+    if best_idx is None:
+        return None
+    return best_idx, best_depth

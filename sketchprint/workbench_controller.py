@@ -7,10 +7,13 @@ from typing import Any, Optional
 from sketchprint.core.shortcut_filter import RouterAction, RouterActionType, ViewportShortcutFilter
 from sketchprint.tools.base_tool import ToolManager
 from sketchprint.tools.curve_tools import ArcTool, CircleTool, PolygonTool
+from sketchprint.tools.eraser_tool import EraserTool
 from sketchprint.tools.line_tool import LineTool
 from sketchprint.tools.offset_tool import OffsetTool
+from sketchprint.tools.push_pull_tool import PushPullTool
 from sketchprint.tools.rect_tools import RectangleTool, RotatedRectangleTool
 from sketchprint.tools.select_tool import SelectTool
+from sketchprint.tools.transform_tools import MoveTool
 from sketchprint.ui.vcb_widget import VCBWidget
 
 
@@ -39,6 +42,9 @@ class WorkbenchController:
         self.tool_manager.register_tool("arc_3pt", lambda: ArcTool(mode="3pt", status_cb=self._show_status))
         self.tool_manager.register_tool("polygon", lambda: PolygonTool(status_cb=self._show_status))
         self.tool_manager.register_tool("offset", lambda: OffsetTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("push_pull", lambda: PushPullTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("eraser", lambda: EraserTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("move", lambda: MoveTool(status_cb=self._show_status))
         self.shortcut_filter = ViewportShortcutFilter(
             on_action=self._handle_shortcut_action,
             has_vcb_buffer=self.tool_manager.has_vcb_buffer,

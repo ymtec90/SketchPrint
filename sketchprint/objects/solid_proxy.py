@@ -5,11 +5,14 @@ from __future__ import annotations
 from typing import Any, Dict, Optional, Sequence
 
 from sketchprint import get_icon_path
+from sketchprint.geometry.direct_transforms import MoveCopyResult, move_subshape_in_solid
+from sketchprint.geometry.healing import HealResult, erase_edges_on_shape
 from sketchprint.geometry.imprinting import (
     ImprintResult,
     imprint_edges_on_shape,
     offset_face_on_shape,
 )
+from sketchprint.geometry.push_pull_ops import PushPullResult, execute_push_pull
 from sketchprint.geometry.tolerances import VERTEX_TOL
 
 
@@ -46,6 +49,14 @@ class SketchPrintSolidProxy:
                 "Mapping of face index string -> material/color key",
             )
             obj.FaceMaterials = {}
+        if not hasattr(obj, "SoftEdges"):
+            obj.addProperty(
+                "App::PropertyStringList",
+                "SoftEdges",
+                "SketchPrint",
+                "Visual soft/hidden edge signatures (RF-014 Shift+Erase)",
+            )
+            obj.SoftEdges = []
 
     def onDocumentRestored(self, obj: Any) -> None:
         self.ensure_properties(obj)
@@ -177,6 +188,97 @@ def apply_offset_to_solid(
         face_index=face_index,
         distance=distance,
         inward=inward,
+        tol=tol,
+    )
+    update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
+    return result
+
+
+def apply_push_pull_to_solid(
+    obj: Any,
+    face_index: int,
+    distance: float,
+    create_new_face: bool = False,
+    tol: float = VERTEX_TOL,
+) -> PushPullResult:
+    """Apply RF-009 direct Push/Pull on a SketchPrint::Solid face."""
+    SketchPrintSolidProxy.ensure_properties(obj)
+    current_shape = getattr(obj, "Shape", None)
+    mats = dict(getattr(obj, "FaceMaterials", {}) or {})
+    result = execute_push_pull(
+        current_shape,
+        face_index=face_index,
+        distance=distance,
+        create_new_face=create_new_face,
+        face_materials=mats,
+        tol=tol,
+    )
+    update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
+    return result
+
+
+def apply_erase_to_solid(
+    obj: Any,
+    edge_indices: Sequence[int],
+    soft_smooth: bool = False,
+    tol: float = VERTEX_TOL,
+) -> HealResult:
+    """Apply RF-014 Eraser (coplanar healing or Shift soft/smooth edge marking)."""
+    SketchPrintSolidProxy.ensure_properties(obj)
+    current_shape = getattr(obj, "Shape", None)
+    if soft_smooth:
+        edges = list(getattr(current_shape, "Edges", []))
+        soft_list = list(getattr(obj, "SoftEdges", []) or [])
+        for ei in edge_indices:
+            if ei < 0 or ei >= len(edges):
+                raise IndexError(f"Edge index {ei} out of range")
+            e = edges[ei]
+            c = e.CenterOfMass
+            sig = f"{round(c.x, 3)}:{round(c.y, 3)}:{round(c.z, 3)}:{round(e.Length, 3)}"
+            if sig not in soft_list:
+                soft_list.append(sig)
+        obj.SoftEdges = soft_list
+        faces = list(getattr(current_shape, "Faces", []))
+        return HealResult(
+            shape=current_shape,
+            face_mapping={i: i for i in range(len(faces))},
+            healed_faces_count=0,
+            removed_faces_count=0,
+            removed_edges_count=0,
+        )
+
+    mats = dict(getattr(obj, "FaceMaterials", {}) or {})
+    result = erase_edges_on_shape(
+        current_shape,
+        edge_indices=edge_indices,
+        face_materials=mats,
+        tol=tol,
+    )
+    update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
+    return result
+
+
+def apply_move_copy_to_solid(
+    obj: Any,
+    delta: Any,
+    copy: bool = False,
+    array_mode: Optional[str] = None,
+    count: int = 1,
+    face_indices: Optional[Sequence[int]] = None,
+    edge_indices: Optional[Sequence[int]] = None,
+    tol: float = VERTEX_TOL,
+) -> MoveCopyResult:
+    """Apply RF-010 direct Move, Copy, or linear array (*N /N) on SketchPrint::Solid."""
+    SketchPrintSolidProxy.ensure_properties(obj)
+    current_shape = getattr(obj, "Shape", None)
+    result = move_subshape_in_solid(
+        current_shape,
+        delta=delta,
+        face_indices=face_indices,
+        edge_indices=edge_indices,
+        copy=copy,
+        array_mode=array_mode,
+        count=count,
         tol=tol,
     )
     update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
