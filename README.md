@@ -25,7 +25,7 @@ Na série **v2.0**, o SketchPrint amplia seu foco além de **makers e impressão
 | **M2 — Desenho Direto B-Rep** | `SketchPrint::Solid`, auto-fechamento de loops, *face imprinting/splitting*, Selecionar, Linha (`L`), Retângulo (`R`), Retângulo Rotacionado, Círculo (`C`) e Arco (`A`) analíticos, Polígono, Offset (`F`) | ✅ Concluído | [Seção 12 (M2)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
 | **M3 — Push/Pull & Edição Core** | Push/Pull interativo 3D (`P`, arraste ao vivo, furo passante automático, duplo clique, `Ctrl`), Borracha (`E`, cura coplanar + `Shift`), Mover/Copiar (`M` com `*N` e `/N`) | ✅ Concluído | [Seção 12 (M3)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
 | **M4 — Transformações & Booleanas** | Rotacionar/Copiar (`Q`), Escalar (`S` com 26 alças e espelho `-1`), Follow Me, Chanfro/Fillet rápido, Booleanas entre Grupos/Sólidos | ✅ Concluído | [Seção 12 (M4)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
-| **M5 — Organização, Guias & Acabamento** | Grupos, Componentes (`App::Link`), edição *in-place*, Trena (`T` + rescale), Transferidor, Cotas 3D, Balde de Tinta (`B`), Tags e Entity Info | ⬜ Não iniciado | [Seção 12 (M5)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
+| **M5 — Organização, Guias & Acabamento** | Grupos, Componentes (`App::Link`), edição *in-place*, Trena (`T` + rescale), Transferidor, Cotas 3D, Balde de Tinta (`B`), Tags e Entity Info | ✅ Concluído | [Seção 12 (M5)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
 | **M6 — Fabricação, QA & Release** | Export to Slicer multiplataforma (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura), `3MF`/`STL`/`STEP`, Validador *Manifold*, `QuickSketch` bridge, preset *SketchUp Navigation*, i18n, `package.xml` `2.0.0` | ⬜ Não iniciado | [Seção 12 (M6)](docs/PRD.md#12-roadmap-de-implementação-por-milestones) |
 
 ### O Que Muda da `v1.0.0` para a `v2.0.0`
@@ -48,7 +48,7 @@ Na série **v2.0**, o SketchPrint amplia seu foco além de **makers e impressão
 - [x] **M2**: Implementar `SketchPrint::Solid`, *face imprinting/splitting*, auto-loop e ferramentas de desenho (`RF-001`..`RF-008`) + `test_brep_imprinting.py`
 - [x] **M3**: Implementar `Push/Pull` interativo (`RF-009`), `Borracha` com cura coplanar (`RF-014`) e `Mover/Copiar` (`RF-010`) + `test_push_pull.py`
 - [x] **M4**: Implementar `Rotacionar` (`RF-011`), `Escalar` (`RF-012`), `Follow Me` (`RF-013`), `Chanfro/Fillet` (`RF-015`) e `Booleanas` (`RF-016`) + `test_transforms_booleans.py`
-- [ ] **M5**: Implementar `Grupos`/`Componentes` (`App::Link`), `Trena`, `Transferidor`, `Cotas 3D`, `Balde de Tinta`, `Tags` e `Entity Info` (`RF-017`..`RF-022`) + `test_components_tags.py`
+- [x] **M5**: Implementar `Grupos`/`Componentes` (`App::Link`), `Trena`, `Transferidor`, `Cotas 3D`, `Balde de Tinta`, `Tags` e `Entity Info` (`RF-017`..`RF-022`) + `test_components_tags.py`
 - [ ] **M6**: Implementar `Export to Slicer` multiplataforma, `3MF`/`STL`/`STEP`, `Validador Manifold` (`RF-023`), `QuickSketch` bridge (`RF-024`), preset *SketchUp Navigation*, i18n (`pt_BR`/`en_US`), atualizar `package.xml` para `2.0.0` e rodar QA nas 3 plataformas
 
 ---

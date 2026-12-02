@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from sketchprint.core.shortcut_filter import RouterAction, RouterActionType, ViewportShortcutFilter
+from sketchprint.objects.context_manager import ContextStack
+from sketchprint.objects.tag_manager import TagManager
 from sketchprint.tools.base_tool import ToolManager
 from sketchprint.tools.boolean_tools import BooleanTool
 from sketchprint.tools.curve_tools import ArcTool, CircleTool, PolygonTool
@@ -12,11 +14,16 @@ from sketchprint.tools.eraser_tool import EraserTool
 from sketchprint.tools.fillet_tool import ChamferTool, FilletTool
 from sketchprint.tools.follow_me_tool import FollowMeTool
 from sketchprint.tools.line_tool import LineTool
+from sketchprint.tools.measure_tools import Dimension3DTool, ProtractorTool, TapeMeasureTool
 from sketchprint.tools.offset_tool import OffsetTool
+from sketchprint.tools.paint_tool import PaintBucketTool
 from sketchprint.tools.push_pull_tool import PushPullTool
 from sketchprint.tools.rect_tools import RectangleTool, RotatedRectangleTool
 from sketchprint.tools.select_tool import SelectTool
 from sketchprint.tools.transform_tools import MoveTool, RotateTool, ScaleTool
+from sketchprint.ui.entity_info_panel import EntityInfoPanel
+from sketchprint.ui.materials_panel import MaterialsPanel
+from sketchprint.ui.tags_panel import TagsPanel
 from sketchprint.ui.vcb_widget import VCBWidget
 
 
@@ -27,6 +34,11 @@ class WorkbenchController:
         self.vcb_widget: Optional[VCBWidget] = None
         self.tool_manager: Optional[ToolManager] = None
         self.shortcut_filter: Optional[ViewportShortcutFilter] = None
+        self.context_stack: ContextStack = ContextStack()
+        self.tag_manager: TagManager = TagManager()
+        self.entity_info_panel: Optional[EntityInfoPanel] = None
+        self.tags_panel: Optional[TagsPanel] = None
+        self.materials_panel: Optional[MaterialsPanel] = None
         self._active: bool = False
 
     def _ensure_initialized(self) -> None:
@@ -65,6 +77,10 @@ class WorkbenchController:
         self.tool_manager.register_tool(
             "boolean_trim", lambda: BooleanTool(default_op="trim", status_cb=self._show_status)
         )
+        self.tool_manager.register_tool("tape", lambda: TapeMeasureTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("protractor", lambda: ProtractorTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("dimension", lambda: Dimension3DTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("paint", lambda: PaintBucketTool(status_cb=self._show_status))
         self.shortcut_filter = ViewportShortcutFilter(
             on_action=self._handle_shortcut_action,
             has_vcb_buffer=self.tool_manager.has_vcb_buffer,
@@ -163,6 +179,7 @@ class WorkbenchController:
         mw = self._main_window()
         if self.vcb_widget is not None and mw is not None:
             self.vcb_widget.attach_to_status_bar(mw)
+        self._attach_docks(mw)
         vp = self._viewport_widget()
         if self.shortcut_filter is not None and vp is not None:
             self.shortcut_filter.install_on_viewport(vp)
@@ -174,8 +191,45 @@ class WorkbenchController:
         if self.tool_manager is not None:
             self.tool_manager.deactivate_current()
         mw = self._main_window()
+        self._detach_docks(mw)
         if self.vcb_widget is not None and mw is not None:
             self.vcb_widget.detach_from_status_bar(mw)
+
+    def _attach_docks(self, mw: Any) -> None:
+        if mw is None:
+            return
+        try:
+            from PySide6 import QtCore  # type: ignore
+
+            if self.entity_info_panel is None:
+                self.entity_info_panel = EntityInfoPanel(parent=mw)
+            if self.tags_panel is None:
+                self.tags_panel = TagsPanel(tag_manager=self.tag_manager, parent=mw)
+            if self.materials_panel is None:
+                self.materials_panel = MaterialsPanel(
+                    on_material_selected=self._on_material_picked,
+                    parent=mw,
+                )
+            for panel in (self.entity_info_panel, self.tags_panel, self.materials_panel):
+                if panel.dock is not None:
+                    mw.addDockWidget(QtCore.Qt.RightDockWidgetArea, panel.dock)
+                    panel.dock.show()
+            if self.tags_panel is not None:
+                self.tags_panel.refresh(self._active_doc())
+        except Exception:
+            pass
+
+    def _detach_docks(self, mw: Any) -> None:
+        for panel in (self.entity_info_panel, self.tags_panel, self.materials_panel):
+            if panel is not None and panel.dock is not None:
+                try:
+                    panel.dock.hide()
+                except Exception:
+                    pass
+
+    def _on_material_picked(self, material_key: str) -> None:
+        if self.tool_manager is not None and isinstance(self.tool_manager.active_tool, PaintBucketTool):
+            self.tool_manager.active_tool.set_material(material_key)
 
     def activate_tool(self, tool_id: str) -> bool:
         self._ensure_initialized()

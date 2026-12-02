@@ -35,9 +35,25 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
             BooleanTrimCommand,
             BooleanUnionCommand,
         )
+        from sketchprint.tools.measure_tools import (
+            Dimension3DCommand,
+            ProtractorCommand,
+            TapeMeasureCommand,
+        )
+        from sketchprint.tools.paint_tool import (
+            ExplodeCommand,
+            MakeComponentCommand,
+            MakeGroupCommand,
+            MakeUniqueCommand,
+            PaintBucketCommand,
+        )
 
         commands_to_register = {
             "SketchPrint_Select": SelectCommand(),
+            "SketchPrint_MakeGroup": MakeGroupCommand(),
+            "SketchPrint_MakeComponent": MakeComponentCommand(),
+            "SketchPrint_MakeUnique": MakeUniqueCommand(),
+            "SketchPrint_Explode": ExplodeCommand(),
             "SketchPrint_Eraser": EraserCommand(),
             "SketchPrint_Line": LineCommand(),
             "SketchPrint_Rectangle": RectangleCommand(),
@@ -58,13 +74,24 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
             "SketchPrint_BooleanSubtract": BooleanSubtractCommand(),
             "SketchPrint_BooleanIntersect": BooleanIntersectCommand(),
             "SketchPrint_BooleanTrim": BooleanTrimCommand(),
+            "SketchPrint_TapeMeasure": TapeMeasureCommand(),
+            "SketchPrint_Protractor": ProtractorCommand(),
+            "SketchPrint_Dimension3D": Dimension3DCommand(),
+            "SketchPrint_PaintBucket": PaintBucketCommand(),
         }
         existing = set(FreeCADGui.listCommands())
         for cmd_name, cmd_obj in commands_to_register.items():
             if cmd_name not in existing:
                 FreeCADGui.addCommand(cmd_name, cmd_obj)
 
-        select_cmds = ["SketchPrint_Select", "SketchPrint_Eraser"]
+        select_cmds = [
+            "SketchPrint_Select",
+            "SketchPrint_MakeGroup",
+            "SketchPrint_MakeComponent",
+            "SketchPrint_MakeUnique",
+            "SketchPrint_Explode",
+            "SketchPrint_Eraser",
+        ]
         draw_cmds = [
             "SketchPrint_Line",
             "SketchPrint_Rectangle",
@@ -88,6 +115,12 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
             "SketchPrint_BooleanIntersect",
             "SketchPrint_BooleanTrim",
         ]
+        construct_cmds = [
+            "SketchPrint_TapeMeasure",
+            "SketchPrint_Protractor",
+            "SketchPrint_Dimension3D",
+            "SketchPrint_PaintBucket",
+        ]
         legacy_cmds = [
             "SketchPrint_QuickDraw",
             "SketchPrint_PrintExport",
@@ -96,8 +129,12 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
         self.appendToolbar("SketchPrint - Selecao", select_cmds)
         self.appendToolbar("SketchPrint - Desenho", draw_cmds)
         self.appendToolbar("SketchPrint - Edicao 3D", edit_cmds)
+        self.appendToolbar("SketchPrint - Construcao", construct_cmds)
         self.appendToolbar("SketchPrint", legacy_cmds)
-        self.appendMenu("SketchPrint", select_cmds + draw_cmds + edit_cmds + legacy_cmds)
+        self.appendMenu(
+            "SketchPrint",
+            select_cmds + draw_cmds + edit_cmds + construct_cmds + legacy_cmds,
+        )
 
     def Activated(self):
         """Chamado quando o usuário entra no Workbench SketchPrint."""
