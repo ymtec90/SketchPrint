@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pathlib
 
-__version__ = "2.0.0-dev"
+__version__ = "2.0.0"
 __author__ = "ymtec90"
 
 ADDON_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -26,14 +26,11 @@ def QT_TRANSLATE_NOOP(context: str, text: str) -> str:
     return text
 
 
-def translate(context: str, text: str) -> str:
-    """Translate text via FreeCAD.Qt.translate when available, else return text."""
+def translate(context: str, text: str, lang: str | None = None) -> str:
+    """Translate text via FreeCAD.Qt.translate / bilingual catalog, else return text."""
     try:
-        import FreeCAD  # type: ignore
+        from sketchprint.core.i18n import translate_text
 
-        qt = getattr(FreeCAD, "Qt", None)
-        if qt is not None and hasattr(qt, "translate"):
-            return qt.translate(context, text)
+        return translate_text(context, text, lang=lang)
     except Exception:
-        pass
-    return text
+        return text

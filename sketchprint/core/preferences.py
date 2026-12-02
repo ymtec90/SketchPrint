@@ -17,6 +17,12 @@ DEFAULT_PREFERENCES: Dict[str, Any] = {
     "navigation_preset": "freecad",
     "linear_deflection": 0.05,
     "angular_deflection": 10.0,
+    "slicer_profile": "auto",
+    "custom_slicer_path": "",
+    "export_format": "3mf",
+    "export_visible_only": True,
+    "validate_manifold_before_export": True,
+    "language": "auto",
 }
 
 

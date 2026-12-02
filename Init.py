@@ -1,6 +1,9 @@
-# FreeCAD SketchPrint Workbench Initialization
-# Este arquivo é executado na inicialização do FreeCAD (modo console e GUI).
+"""FreeCAD SketchPrint Workbench console/headless initialization shim."""
 
-import FreeCAD
+import pkgutil
 
-FreeCAD.Console.PrintLog("SketchPrint: Módulo base carregado com sucesso.\n")
+import freecad
+
+freecad.__path__ = pkgutil.extend_path(freecad.__path__, "freecad")
+
+import freecad.sketchprint  # noqa: E402, F401

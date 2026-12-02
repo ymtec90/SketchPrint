@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+from sketchprint.core.preferences import get_preferences
 from sketchprint.core.shortcut_filter import RouterAction, RouterActionType, ViewportShortcutFilter
 from sketchprint.objects.context_manager import ContextStack
 from sketchprint.objects.tag_manager import TagManager
@@ -25,6 +26,7 @@ from sketchprint.ui.entity_info_panel import EntityInfoPanel
 from sketchprint.ui.materials_panel import MaterialsPanel
 from sketchprint.ui.tags_panel import TagsPanel
 from sketchprint.ui.vcb_widget import VCBWidget
+from sketchprint.viewport.navigation_preset import SketchUpNavigationController
 
 
 class WorkbenchController:
@@ -39,6 +41,9 @@ class WorkbenchController:
         self.entity_info_panel: Optional[EntityInfoPanel] = None
         self.tags_panel: Optional[TagsPanel] = None
         self.materials_panel: Optional[MaterialsPanel] = None
+        self.navigation_controller: SketchUpNavigationController = SketchUpNavigationController(
+            preset=get_preferences().get_string("navigation_preset", "freecad")
+        )
         self._active: bool = False
 
     def _ensure_initialized(self) -> None:
@@ -183,9 +188,15 @@ class WorkbenchController:
         vp = self._viewport_widget()
         if self.shortcut_filter is not None and vp is not None:
             self.shortcut_filter.install_on_viewport(vp)
+        self.navigation_controller.set_preset(
+            get_preferences().get_string("navigation_preset", "freecad")
+        )
+        if vp is not None:
+            self.navigation_controller.install_on_viewport(vp)
 
     def on_workbench_deactivated(self) -> None:
         self._active = False
+        self.navigation_controller.remove_from_viewport()
         if self.shortcut_filter is not None:
             self.shortcut_filter.remove_from_viewport()
         if self.tool_manager is not None:
@@ -230,6 +241,12 @@ class WorkbenchController:
     def _on_material_picked(self, material_key: str) -> None:
         if self.tool_manager is not None and isinstance(self.tool_manager.active_tool, PaintBucketTool):
             self.tool_manager.active_tool.set_material(material_key)
+
+    def set_navigation_preset(self, preset_name: str) -> str:
+        """Update and apply the active camera navigation preset ('freecad' or 'sketchup')."""
+        get_preferences().set_string("navigation_preset", str(preset_name or "freecad"))
+        preset = self.navigation_controller.set_preset(preset_name)
+        return preset.value
 
     def activate_tool(self, tool_id: str) -> bool:
         self._ensure_initialized()

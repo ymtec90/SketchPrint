@@ -7,9 +7,11 @@ from typing import Any, Optional, Sequence
 from sketchprint.inference.snap_types import SnapResult, SnapType, Vec3
 from sketchprint.viewport.markers import (
     _coin,
+    _polyline_node,
     build_inference_line,
     build_snap_marker,
     build_tooltip_node,
+    hex_to_rgb,
 )
 
 
@@ -156,6 +158,39 @@ class OverlayManager:
             self._annotation_group.addChild(
                 build_tooltip_node(snap.point, snap.tooltip, snap.color_hex)
             )
+
+    def highlight_open_edges(
+        self,
+        edges: Sequence[Any],
+        color_hex: str = "#FF3D00",
+        line_width: float = 3.5,
+    ) -> int:
+        """Render non-manifold/open Part.Edge highlights inside the annotation overlay."""
+        self._ensure_nodes()
+        self._annotation_group.removeAllChildren()
+        if not edges:
+            return 0
+        coin = _coin()
+        rgb = hex_to_rgb(color_hex)
+        count = 0
+        for edge in edges:
+            pts: list[Vec3] = []
+            try:
+                if hasattr(edge, "discretize"):
+                    pts = [(float(p.x), float(p.y), float(p.z)) for p in edge.discretize(Deflection=0.1)]
+                elif hasattr(edge, "Vertexes") and len(edge.Vertexes) >= 2:
+                    pts = [
+                        (float(v.Point.x), float(v.Point.y), float(v.Point.z))
+                        for v in edge.Vertexes
+                    ]
+            except Exception:
+                pts = []
+            if len(pts) >= 2:
+                self._annotation_group.addChild(
+                    _polyline_node(coin, pts, rgb, width=float(line_width), dashed=False)
+                )
+                count += 1
+        return count
 
     def __enter__(self) -> "OverlayManager":
         self.attach()

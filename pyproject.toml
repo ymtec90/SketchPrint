@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freecad-sketchprint"
+version = "2.0.0"
+description = "Direct B-Rep modeling workbench (SketchUp-style) for FreeCAD 1.0+ with inference engine, VCB, components, and multi-slicer 3MF/STL/STEP export"
+readme = "README.md"
+license = {text = "LGPL-2.1-or-later"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ymtec90", email = "ymfstec@gmail.com"},
+]
+keywords = ["freecad", "workbench", "cad", "brep", "3d-printing", "sketchup", "push-pull"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: CAD",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ymtec90/SketchPrint"
+Repository = "https://github.com/ymtec90/SketchPrint"
+Documentation = "https://github.com/ymtec90/SketchPrint/blob/main/docs/PRD.md"
+Issues = "https://github.com/ymtec90/SketchPrint/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sketchprint*", "freecad*"]

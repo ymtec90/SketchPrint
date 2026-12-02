@@ -1,28 +1,33 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<package format="1">
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>SketchPrint</name>
-  <description>Workbench para FreeCAD focado na modelagem rápida e intuitiva para impressão 3D (estilo SketchUp) com integração direta ao PrusaSlicer.</description>
-  <version>1.0.0</version>
-  <date>2026-08-13</date>
+  <description>Direct B-Rep modeling workbench (SketchUp-style) for FreeCAD 1.0+ featuring 3D inference snapping, live Push/Pull, VCB measurements, Groups/Components (App::Link), and 3MF/STL/STEP export to PrusaSlicer, OrcaSlicer, Bambu Studio, and Cura.</description>
+  <version>2.0.0</version>
+  <date>2026-12-02</date>
   <author email="ymfstec@gmail.com">ymtec90</author>
   <maintainer email="ymfstec@gmail.com">ymtec90</maintainer>
-  <license>LGPL-2.1-or-later</license>
-  <urls>
-    <url type="repository">https://github.com/ymtec90/SketchPrint</url>
-    <url type="readme">https://github.com/ymtec90/SketchPrint/blob/main/README.md</url>
-  </urls>
+  <license file="LICENSE">LGPL-2.1-or-later</license>
+  <url type="repository" branch="main">https://github.com/ymtec90/SketchPrint</url>
+  <url type="readme">https://github.com/ymtec90/SketchPrint/blob/main/README.md</url>
+  <url type="bugtracker">https://github.com/ymtec90/SketchPrint/issues</url>
+  <url type="documentation">https://github.com/ymtec90/SketchPrint/blob/main/docs/PRD.md</url>
+  <icon>Resources/icons/SketchPrint.svg</icon>
+  <freecadmin>1.0.0</freecadmin>
   <tag>freecad</tag>
   <tag>workbench</tag>
   <tag>3d-printing</tag>
   <tag>sketchup</tag>
   <tag>push-pull</tag>
+  <tag>direct-modeling</tag>
+  <tag>3mf</tag>
+  <tag>orcaslicer</tag>
   <tag>prusaslicer</tag>
   <content>
     <workbench>
+      <name>SketchPrint</name>
       <classname>SketchPrintWorkbench</classname>
       <icon>Resources/icons/SketchPrint.svg</icon>
       <subdirectory>./</subdirectory>
     </workbench>
   </content>
 </package>
-
