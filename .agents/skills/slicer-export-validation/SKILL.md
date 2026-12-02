@@ -34,6 +34,11 @@ Use esta skill ao trabalhar em `sketchprint/geometry/manifold_check.py` e `sketc
 ## Verificação
 
 - Executar `tests/test_export_manifold.py` via `FreeCADCmd`:
-  - Sólido fechado passa no validador com zero arestas nuas.
+  - Sólido fechado passa no validador com zero arestas nuas (inclusive *seam edges* periódicas de cilindros/esferas).
   - Sólido com 1 face removida falha no validador retornando exatamente as arestas abertas da borda.
   - Arquivos `STL`, `3MF` e `STEP` são gerados em diretório temporário com tamanho > 0 e geometria válida.
+
+## Empacotamento e Release (`package.xml` + `.github/workflows/release.yml`)
+
+- O manifesto [`package.xml`](../../../package.xml) (`Format 1`, `xmlns="https://wiki.freecad.org/Package_Metadata"`) e [`pyproject.toml`](../../../pyproject.toml) devem manter paridade exata de versão com [`sketchprint/__init__.py`](../../../sketchprint/__init__.py), [`__init__.py`](../../../__init__.py) e a entrada `## [<versão>]` em [`CHANGELOG.md`](../../../CHANGELOG.md).
+- Para publicar novas versões (`2.0.1`, `2.1.0`, etc.), envie a tag junto com a `main` (`git push origin main --follow-tags`) ou apenas o bump de versão na `main`: [`.github/workflows/release.yml`](../../../.github/workflows/release.yml) cria/envia a tag anotada quando nova (preservando tags existentes como `2.0.0`), valida a paridade + `tests/` e publica a GitHub Release com as notas do `CHANGELOG.md`.

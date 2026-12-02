@@ -25,7 +25,10 @@ Fonte de verdade de produto e arquitetura: [docs/PRD.md](docs/PRD.md).
 - `sketchprint/tools/`: `InteractiveTool` (máquina de estados) e ferramentas `RF-001`..`RF-024`.
 - `sketchprint/ui/`: `VCBWidget`, painéis `Entity Info`, `Tags`, `Materiais` e preferências Qt (`PySide6`).
 - `sketchprint/export/`: descoberta multiplataforma de fatiadores, exportação `3MF`/`STL`/`STEP` e validador *manifold*.
+- `freecad/sketchprint/`: pacote *namespaced* PEP 420 (sem `freecad/__init__.py`) compatível com FreeCAD Workbench Starter Kit.
+- `.github/workflows/`: `ci.yml` (testes Python/conformidade multi-OS) e `release.yml` (publicação automática de GitHub Releases por tag semver).
 - `tests/`: suíte headless (`FreeCADCmd`) e smoke tests.
+- Documentação e empacotamento na raiz: `README.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `package.xml` (Format 1), `pyproject.toml`.
 
 ---
 
@@ -78,8 +81,8 @@ Ao trabalhar neste repositório, utilize os **6 skills** em `.agents/skills/` e 
 - `sketchprint-geometry-engineer`: dono de `sketchprint/geometry/` (`RF-002`..`RF-016` núcleo B-Rep).
 - `sketchprint-viewport-engineer`: dono de `sketchprint/inference/` e `sketchprint/viewport/`.
 - `sketchprint-tools-engineer`: dono de `sketchprint/core/` e `sketchprint/tools/` (`VCB`, `InteractiveTool`, ferramentas interativas).
-- `sketchprint-ui-export-engineer`: dono de `sketchprint/objects/`, `sketchprint/ui/` e `sketchprint/export/` (Grupos/Componentes, Painéis Qt, Slicers/3MF/STEP, `InitGui.py`).
-- `sketchprint-qa-reviewer`: revisão arquitetural contra `docs/PRD.md`, escrita/execução de `tests/` headless e validação dos critérios de aceite por Milestone (`M1`–`M6`).
+- `sketchprint-ui-export-engineer`: dono de `sketchprint/objects/`, `sketchprint/ui/`, `sketchprint/export/`, `freecad/sketchprint/`, `InitGui.py`, `package.xml`, `pyproject.toml`, `CHANGELOG.md` e `.github/workflows/release.yml`.
+- `sketchprint-qa-reviewer`: revisão arquitetural contra `docs/PRD.md`, escrita/execução de `tests/` headless, validação de `ci.yml`/`release.yml` (paridade de versão) e critérios de aceite por Milestone (`M1`–`M6`).
 
 ---
 
@@ -88,8 +91,8 @@ Ao trabalhar neste repositório, utilize os **6 skills** em `.agents/skills/` e 
 1. Consulte o Milestone alvo (`M1` a `M6`) na **Seção 12** de [docs/PRD.md](docs/PRD.md) e no tracking do [README.md](README.md).
 2. Leia o(s) skill(s) relevante(s) em `.agents/skills/` antes de escrever código.
 3. Implemente mudanças pequenas, testáveis headless sempre que forem de lógica/geometria/exportação/VCB.
-4. **Definição de Pronto (DoD)**:
+4. **Definição de Pronto (DoD) e Release**:
    - Todos os critérios de aceite dos `RF-xxx` e `RNF-xxx` do escopo atendidos.
-   - Nenhum import de GUI dentro de `sketchprint/geometry/` ou `vcb_parser.py`.
-   - Suíte `tests/` aplicável executada e aprovada sem erros após a última edição.
-   - Checklist de tracking no [README.md](README.md) atualizado quando um Milestone for concluído.
+   - Nenhum import de GUI dentro de `sketchprint/geometry/`, `sketchprint/export/` ou `vcb_parser.py`.
+   - Suíte `tests/` aplicável executada e aprovada sem erros após a última edição (`FreeCADCmd` e Python puro).
+   - Para releases: manter paridade de versão entre a tag Git, `package.xml`, `pyproject.toml`, `sketchprint/__init__.py`, `__init__.py` e a seção `## [<versão>]` em `CHANGELOG.md`; nas próximas publicações, sempre criar/enviar a tag correspondente (`git push origin main --follow-tags` ou `git push origin <tag>`) — o workflow `.github/workflows/release.yml` também cria e envia automaticamente a tag caso os arquivos de versão avancem na `main` sem tag prévia, publicando a GitHub Release.

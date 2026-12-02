@@ -602,12 +602,27 @@ A evolução da v1.0 (`QuickDraw.py`, `PushPull.py`, `PrintExport.py`) para a v2
 
 ```text
 SketchPrint/
-├── Init.py                          # Inicialização modo console / headless
-├── InitGui.py                       # Registro do SketchPrintWorkbench e toolbars
-├── package.xml                      # Manifesto Addon Manager (FreeCAD 1.0+)
-├── README.md                        # Documentação e tracking de release
+├── .github/
+│   ├── ISSUE_TEMPLATE/              # Templates de bug report e feature request
+│   ├── PULL_REQUEST_TEMPLATE.md     # Checklist de revisão de PR
+│   └── workflows/
+│       ├── ci.yml                   # CI multi-OS (Linux/macOS/Windows) e conformidade
+│       └── release.yml              # Automação de GitHub Release por tag semver
+├── Init.py                          # Shim de inicialização modo console / headless
+├── InitGui.py                       # Shim GUI delegando ao pacote freecad.sketchprint
+├── package.xml                      # Manifesto Addon Manager Format 1 (FreeCAD 1.0+)
+├── pyproject.toml                   # Empacotamento Python PEP 517/621
+├── CHANGELOG.md                     # Histórico de releases (Keep a Changelog)
+├── ARCHITECTURE.md                  # Documentação de arquitetura e módulos
+├── CONTRIBUTING.md                  # Guia de colaboração e testes headless
+├── README.md                        # Documentação principal do Workbench
+├── freecad/
+│   └── sketchprint/                 # Namespace package PEP 420 (Workbench Starter Kit)
+│       ├── __init__.py              # Entry-point não-gráfico do pacote namespaced
+│       └── init_gui.py              # Definição oficial do SketchPrintWorkbench
 ├── docs/
-│   └── PRD.md                       # Este documento
+│   ├── PRD.md                       # Este documento
+│   └── future_steps.md              # Roadmap de evolução pós-v2.0
 ├── Resources/
 │   ├── icons/                       # Ícones SVG padronizados (64x64 viewBox)
 │   ├── ui/                          # Estilos / assets Qt se necessários
@@ -745,6 +760,15 @@ Todos os módulos de núcleo, geometria, organização e exportação terão su�
 - **Smoke Tests GUI**: abertura do workbench `SketchPrint`, ativação/desativação limpa de todas as ferramentas verificando que `overlay_manager.py` zera os nós temporários no scenegraph ao sair, disparo dos atalhos na viewport sem bloquear `Space` na Tree View.
 - **Matriz de Aceitação Manual (Linux / macOS / Windows)**:
   - Executar as 4 jornadas completas descritas na **Seção 2** (Case 3D para OrcaSlicer, Estante modular com Componentes e `/4`, Planta baixa com aberturas passantes e Follow Me, Suporte mecânico exportado em STEP) validando usabilidade, clareza da VCB e estabilidade de Undo/Redo.
+
+### 11.3 CI/CD & Automação de Releases (GitHub Actions)
+
+- **Workflow de Integração Contínua ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml))**:
+  - Executado em todo `push` e `pull_request` para a branch `main`, em matriz multi-SO (`ubuntu-latest`, `macos-latest`, `windows-latest`, Python `3.10`/`3.11`/`3.12`), rodando a suíte Python pura (`test_vcb_parser`, inferência, roteamento de atalhos, descoberta de slicers, navegação, i18n, isolamento `RNF-010` e conformidade `package.xml`/`pyproject.toml`/PEP 420).
+- **Workflow de Publicação de Release ([`.github/workflows/release.yml`](../.github/workflows/release.yml))**:
+  - Disparado automaticamente em duas situações (serializado por `concurrency: release-${{ github.repository }}`):
+    1. **Auto-tag em `push` na `main`**: quando arquivos de versão (`package.xml`, `pyproject.toml`, `sketchprint/__init__.py`, `__init__.py`) são atualizados na `main`, o workflow verifica se a tag correspondente já existe (ignorando versões já publicadas como `2.0.0`); para versões novas (`2.0.1`, `2.1.0`, etc.), valida a paridade de versão e os testes, cria a tag anotada, faz `git push origin <tag>` e publica a GitHub Release.
+    2. **Push explícito de tag semântica (`X.Y.Z`, `vX.Y.Z`, ou `--follow-tags`) / `workflow_dispatch`**: valida paridade de versão entre tag Git, `package.xml`, `pyproject.toml`, `sketchprint/__init__.py` e `__init__.py`, executa a suíte de testes e conformidade, extrai as notas da seção correspondente em `CHANGELOG.md` e publica/atualiza a GitHub Release via `gh release create` / `gh release edit`.
 
 ---
 

@@ -269,6 +269,33 @@ class TestM6PurePythonAndStandards(unittest.TestCase):
         self.assertEqual(lic.attrib.get("file"), "LICENSE")
         self.assertTrue(pkg_root.findtext("p:icon", namespaces=ns).endswith("SketchPrint.svg"))
 
+        # 4. CI & automated GitHub Release workflow + CHANGELOG parity
+        ci_wf = pathlib.Path(ROOT) / ".github" / "workflows" / "ci.yml"
+        rel_wf = pathlib.Path(ROOT) / ".github" / "workflows" / "release.yml"
+        changelog = pathlib.Path(ROOT) / "CHANGELOG.md"
+        self.assertTrue(ci_wf.is_file())
+        self.assertTrue(rel_wf.is_file())
+        self.assertTrue(changelog.is_file())
+
+        rel_txt = rel_wf.read_text(encoding="utf-8")
+        self.assertIn("concurrency:", rel_txt)
+        self.assertIn("branches: [main]", rel_txt)
+        self.assertIn("git push origin", rel_txt)
+        self.assertIn("tags:", rel_txt)
+        self.assertIn("gh release", rel_txt)
+        self.assertIn("workflow_dispatch:", rel_txt)
+
+        import re
+        import sketchprint
+
+        pkg_ver = pkg_root.findtext("p:version", namespaces=ns)
+        self.assertEqual(sketchprint.__version__, pkg_ver)
+        root_init_txt = (pathlib.Path(ROOT) / "__init__.py").read_text(encoding="utf-8")
+        m_root = re.search(r'^__version__\s*=\s*"([^"]+)"', root_init_txt, re.MULTILINE)
+        self.assertIsNotNone(m_root)
+        self.assertEqual(m_root.group(1), pkg_ver)
+        self.assertIn(f"## [{pkg_ver}]", changelog.read_text(encoding="utf-8"))
+
 
 @unittest.skipUnless(HAS_FREECAD_PART, "Requires FreeCADCmd / Part module")
 class TestM6FreeCADExportAndManifold(unittest.TestCase):

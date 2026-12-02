@@ -82,3 +82,21 @@ Todo Pull Request deve aprovar **100% da suíte `tests/`** sem pular ou quebrar 
 - [ ] Garantir conformidade com [`package.xml`](package.xml) (`Format 1`) e [`pyproject.toml`](pyproject.toml).
 
 O repositório também conta com regras e habilidades especializadas para assistência por IA em [`AGENTS.md`](AGENTS.md) e `.agents/skills/`.
+
+---
+
+## 6. Publicação de Releases (SemVer)
+
+1. Atualize a nova versão com paridade exata em:
+   - [`package.xml`](package.xml) (`<version>X.Y.Z</version>`)
+   - [`pyproject.toml`](pyproject.toml) (`version = "X.Y.Z"`)
+   - [`sketchprint/__init__.py`](sketchprint/__init__.py) (`__version__ = "X.Y.Z"`)
+   - [`__init__.py`](__init__.py) (`__version__ = "X.Y.Z"`)
+   - [`CHANGELOG.md`](CHANGELOG.md) (nova seção `## [X.Y.Z] - YYYY-MM-DD`)
+2. Execute a suíte completa no `FreeCADCmd` e em Python puro.
+3. Crie a tag anotada localmente e suba branch + tag em conjunto (recomendado), ou deixe o workflow criar automaticamente ao subir o bump na `main`:
+   ```bash
+   git tag -a X.Y.Z -m "Release X.Y.Z: resumo da release"
+   git push origin main --follow-tags
+   ```
+   > O workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) detecta bumps novos em `main` (criando e enviando a tag caso ainda não exista no remoto, sem tocar em tags já existentes como `2.0.0`) ou processa diretamente o push da tag semântica para publicar a GitHub Release com as notas de `CHANGELOG.md`.
