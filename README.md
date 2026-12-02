@@ -101,7 +101,7 @@ Para detalhes completos da arquitetura, diagramas de camadas e fluxo B-Rep, cons
 3. Mantenha `sketchprint/geometry/`, `sketchprint/export/` e `sketchprint/core/vcb_parser.py` livres de imports de GUI (`FreeCADGui`, `PySide6`, `pivy`).
 4. Adicione testes em [`tests/`](tests/) e valide toda a suíte via `FreeCADCmd` antes de abrir seu Pull Request.
 
-Instruções passo a passo e comandos de teste estão disponíveis em [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Instruções passo a passo e comandos de teste estão disponíveis em [`CONTRIBUTING.md`](CONTRIBUTING.md). Consulte também o histórico de versões em [`CHANGELOG.md`](CHANGELOG.md) e o planejamento pós-v2.0 em [`docs/future_steps.md`](docs/future_steps.md).
 
 ---
 
