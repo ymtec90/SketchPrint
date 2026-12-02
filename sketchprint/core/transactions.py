@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+import sys
 from typing import Any, Callable, Iterator, Optional
 
 
@@ -43,6 +44,12 @@ class TransactionManager:
                     target.recompute()
                 if hasattr(target, "commitTransaction"):
                     target.commitTransaction()
+            fc = sys.modules.get("FreeCAD")
+            if fc is not None and hasattr(fc, "closeActiveTransaction"):
+                try:
+                    fc.closeActiveTransaction(False)
+                except Exception:
+                    pass
         finally:
             self._active_doc = None
             self._active_name = None
@@ -52,6 +59,12 @@ class TransactionManager:
         try:
             if target is not None and hasattr(target, "abortTransaction"):
                 target.abortTransaction()
+            fc = sys.modules.get("FreeCAD")
+            if fc is not None and hasattr(fc, "closeActiveTransaction"):
+                try:
+                    fc.closeActiveTransaction(True)
+                except Exception:
+                    pass
         finally:
             self._active_doc = None
             self._active_name = None

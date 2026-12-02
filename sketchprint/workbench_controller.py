@@ -6,14 +6,17 @@ from typing import Any, Optional
 
 from sketchprint.core.shortcut_filter import RouterAction, RouterActionType, ViewportShortcutFilter
 from sketchprint.tools.base_tool import ToolManager
+from sketchprint.tools.boolean_tools import BooleanTool
 from sketchprint.tools.curve_tools import ArcTool, CircleTool, PolygonTool
 from sketchprint.tools.eraser_tool import EraserTool
+from sketchprint.tools.fillet_tool import ChamferTool, FilletTool
+from sketchprint.tools.follow_me_tool import FollowMeTool
 from sketchprint.tools.line_tool import LineTool
 from sketchprint.tools.offset_tool import OffsetTool
 from sketchprint.tools.push_pull_tool import PushPullTool
 from sketchprint.tools.rect_tools import RectangleTool, RotatedRectangleTool
 from sketchprint.tools.select_tool import SelectTool
-from sketchprint.tools.transform_tools import MoveTool
+from sketchprint.tools.transform_tools import MoveTool, RotateTool, ScaleTool
 from sketchprint.ui.vcb_widget import VCBWidget
 
 
@@ -45,6 +48,23 @@ class WorkbenchController:
         self.tool_manager.register_tool("push_pull", lambda: PushPullTool(status_cb=self._show_status))
         self.tool_manager.register_tool("eraser", lambda: EraserTool(status_cb=self._show_status))
         self.tool_manager.register_tool("move", lambda: MoveTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("rotate", lambda: RotateTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("scale", lambda: ScaleTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("follow_me", lambda: FollowMeTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("fillet", lambda: FilletTool(status_cb=self._show_status))
+        self.tool_manager.register_tool("chamfer", lambda: ChamferTool(status_cb=self._show_status))
+        self.tool_manager.register_tool(
+            "boolean_union", lambda: BooleanTool(default_op="union", status_cb=self._show_status)
+        )
+        self.tool_manager.register_tool(
+            "boolean_subtract", lambda: BooleanTool(default_op="subtract", status_cb=self._show_status)
+        )
+        self.tool_manager.register_tool(
+            "boolean_intersect", lambda: BooleanTool(default_op="intersect", status_cb=self._show_status)
+        )
+        self.tool_manager.register_tool(
+            "boolean_trim", lambda: BooleanTool(default_op="trim", status_cb=self._show_status)
+        )
         self.shortcut_filter = ViewportShortcutFilter(
             on_action=self._handle_shortcut_action,
             has_vcb_buffer=self.tool_manager.has_vcb_buffer,

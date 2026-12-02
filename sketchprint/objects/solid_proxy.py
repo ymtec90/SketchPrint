@@ -5,7 +5,15 @@ from __future__ import annotations
 from typing import Any, Dict, Optional, Sequence
 
 from sketchprint import get_icon_path
-from sketchprint.geometry.direct_transforms import MoveCopyResult, move_subshape_in_solid
+from sketchprint.geometry.booleans import BooleanOp, BooleanResult, execute_boolean
+from sketchprint.geometry.direct_transforms import (
+    MoveCopyResult,
+    RotateCopyResult,
+    ScaleResult,
+    move_subshape_in_solid,
+    rotate_copy_shape,
+    scale_shape,
+)
 from sketchprint.geometry.healing import HealResult, erase_edges_on_shape
 from sketchprint.geometry.imprinting import (
     ImprintResult,
@@ -13,6 +21,13 @@ from sketchprint.geometry.imprinting import (
     offset_face_on_shape,
 )
 from sketchprint.geometry.push_pull_ops import PushPullResult, execute_push_pull
+from sketchprint.geometry.sweep_fillet import (
+    FilletChamferResult,
+    SweepResult,
+    execute_chamfer,
+    execute_fillet,
+    execute_follow_me,
+)
 from sketchprint.geometry.tolerances import VERTEX_TOL
 
 
@@ -283,6 +298,150 @@ def apply_move_copy_to_solid(
     )
     update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
     return result
+
+
+def apply_rotate_copy_to_solid(
+    obj: Any,
+    pivot: Any,
+    axis: Any,
+    angle_deg: float,
+    copy: bool = False,
+    array_mode: Optional[str] = None,
+    count: int = 1,
+    snap_step_deg: Optional[float] = None,
+) -> RotateCopyResult:
+    """Apply RF-011 rotation or radial array (*N /N) directly on SketchPrint::Solid."""
+    SketchPrintSolidProxy.ensure_properties(obj)
+    current_shape = getattr(obj, "Shape", None)
+    result = rotate_copy_shape(
+        current_shape,
+        pivot=pivot,
+        axis=axis,
+        angle_deg=angle_deg,
+        copy=copy,
+        array_mode=array_mode,
+        count=count,
+        snap_step_deg=snap_step_deg,
+    )
+    update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
+    return result
+
+
+def apply_scale_to_solid(
+    obj: Any,
+    factors: Any = 1.0,
+    pivot: Any = None,
+    handle_coords: Optional[tuple] = None,
+    from_center: bool = False,
+    uniform: Optional[bool] = None,
+    absolute_length_mm: Optional[float] = None,
+) -> ScaleResult:
+    """Apply RF-012 scale/mirror on SketchPrint::Solid or App::Link instance."""
+    if getattr(obj, "TypeId", "") == "App::Link" or hasattr(obj, "LinkedObject"):
+        if isinstance(factors, (tuple, list)):
+            sx = float(factors[0])
+            sy = float(factors[1]) if len(factors) > 1 else sx
+            sz = float(factors[2]) if len(factors) > 2 else sx
+        else:
+            sx = sy = sz = float(factors)
+        import FreeCAD  # type: ignore
+
+        if hasattr(obj, "ScaleVector"):
+            obj.ScaleVector = FreeCAD.Vector(sx, sy, sz)
+        elif hasattr(obj, "Scale"):
+            obj.Scale = sx
+        return ScaleResult(
+            shape=getattr(obj, "Shape", None),
+            factors=(sx, sy, sz),
+            pivot=(0.0, 0.0, 0.0),
+            mirrored=(sx < 0 or sy < 0 or sz < 0),
+        )
+
+    SketchPrintSolidProxy.ensure_properties(obj)
+    current_shape = getattr(obj, "Shape", None)
+    result = scale_shape(
+        current_shape,
+        factors=factors,
+        pivot=pivot,
+        handle_coords=handle_coords,
+        from_center=from_center,
+        uniform=uniform,
+        absolute_length_mm=absolute_length_mm,
+    )
+    update_solid_shape(obj, result.shape)
+    return result
+
+
+def apply_follow_me_to_solid(
+    obj: Any,
+    profile_face_or_wire: Any,
+    path_edges_or_wire: Any,
+    tol: float = VERTEX_TOL,
+) -> SweepResult:
+    """Apply RF-013 Follow Me sweep and store resulting closed solid on SketchPrint::Solid."""
+    SketchPrintSolidProxy.ensure_properties(obj)
+    result = execute_follow_me(profile_face_or_wire, path_edges_or_wire, tol=tol)
+    update_solid_shape(obj, result.shape)
+    return result
+
+
+def apply_fillet_to_solid(
+    obj: Any,
+    edge_indices: Sequence[int],
+    radius: float,
+    tol: float = VERTEX_TOL,
+) -> FilletChamferResult:
+    """Apply RF-015 direct B-Rep fillet on SketchPrint::Solid."""
+    SketchPrintSolidProxy.ensure_properties(obj)
+    current_shape = getattr(obj, "Shape", None)
+    result = execute_fillet(current_shape, edge_indices=edge_indices, radius=radius, tol=tol)
+    update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
+    return result
+
+
+def apply_chamfer_to_solid(
+    obj: Any,
+    edge_indices: Sequence[int],
+    distance: float,
+    tol: float = VERTEX_TOL,
+) -> FilletChamferResult:
+    """Apply RF-015 direct B-Rep chamfer on SketchPrint::Solid."""
+    SketchPrintSolidProxy.ensure_properties(obj)
+    current_shape = getattr(obj, "Shape", None)
+    result = execute_chamfer(current_shape, edge_indices=edge_indices, distance=distance, tol=tol)
+    update_solid_shape(obj, result.shape, face_mapping=result.face_mapping)
+    return result
+
+
+def apply_boolean_on_objects(
+    doc: Any,
+    obj_a: Any,
+    obj_b: Any,
+    operation: str | BooleanOp,
+    keep_tool: bool = False,
+    tol: float = VERTEX_TOL,
+) -> BooleanResult:
+    """Apply RF-016 boolean operation on two document objects after manifold check."""
+    res = execute_boolean(
+        getattr(obj_a, "Shape", None),
+        getattr(obj_b, "Shape", None),
+        operation=operation,
+        keep_tool=keep_tool,
+        tol=tol,
+        name_a=getattr(obj_a, "Name", "Target"),
+        name_b=getattr(obj_b, "Name", "Tool"),
+    )
+    if is_sketchprint_solid(obj_a):
+        update_solid_shape(obj_a, res.shape, face_mapping=res.face_mapping)
+    else:
+        obj_a.Shape = res.shape
+
+    if not res.kept_tool and doc is not None and obj_b is not None:
+        try:
+            doc.removeObject(obj_b.Name)
+        except Exception:
+            pass
+    return res
 
 
 def convert_legacy_shape_to_solid(

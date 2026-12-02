@@ -26,7 +26,15 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
         )
         from sketchprint.tools.offset_tool import OffsetCommand
         from sketchprint.tools.push_pull_tool import PushPullCommand
-        from sketchprint.tools.transform_tools import MoveCommand
+        from sketchprint.tools.transform_tools import MoveCommand, RotateCommand, ScaleCommand
+        from sketchprint.tools.follow_me_tool import FollowMeCommand
+        from sketchprint.tools.fillet_tool import ChamferCommand, FilletCommand
+        from sketchprint.tools.boolean_tools import (
+            BooleanIntersectCommand,
+            BooleanSubtractCommand,
+            BooleanTrimCommand,
+            BooleanUnionCommand,
+        )
 
         commands_to_register = {
             "SketchPrint_Select": SelectCommand(),
@@ -41,6 +49,15 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
             "SketchPrint_Offset": OffsetCommand(),
             "SketchPrint_PushPull": PushPullCommand(),
             "SketchPrint_Move": MoveCommand(),
+            "SketchPrint_Rotate": RotateCommand(),
+            "SketchPrint_Scale": ScaleCommand(),
+            "SketchPrint_FollowMe": FollowMeCommand(),
+            "SketchPrint_Fillet": FilletCommand(),
+            "SketchPrint_Chamfer": ChamferCommand(),
+            "SketchPrint_BooleanUnion": BooleanUnionCommand(),
+            "SketchPrint_BooleanSubtract": BooleanSubtractCommand(),
+            "SketchPrint_BooleanIntersect": BooleanIntersectCommand(),
+            "SketchPrint_BooleanTrim": BooleanTrimCommand(),
         }
         existing = set(FreeCADGui.listCommands())
         for cmd_name, cmd_obj in commands_to_register.items():
@@ -61,6 +78,15 @@ class SketchPrintWorkbench(FreeCADGui.Workbench):
         edit_cmds = [
             "SketchPrint_PushPull",
             "SketchPrint_Move",
+            "SketchPrint_Rotate",
+            "SketchPrint_Scale",
+            "SketchPrint_FollowMe",
+            "SketchPrint_Fillet",
+            "SketchPrint_Chamfer",
+            "SketchPrint_BooleanUnion",
+            "SketchPrint_BooleanSubtract",
+            "SketchPrint_BooleanIntersect",
+            "SketchPrint_BooleanTrim",
         ]
         legacy_cmds = [
             "SketchPrint_QuickDraw",
