@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Optional
 
+from sketchprint import get_icon_path
 from sketchprint.objects.component_proxy import (
     get_component_def_solid,
     get_component_instance_shape,
@@ -160,16 +161,21 @@ def inspect_entity(
 class EntityInfoPanel:
     """Dockable PySide6 Entity Info panel (instantiated only when QApplication is active)."""
 
+    icon_name = "SP_Panel_EntityInfo.svg"
+
     def __init__(self, parent: Any = None) -> None:
         self.dock: Any = None
         self._labels: dict[str, Any] = {}
         try:
-            from PySide6 import QtWidgets  # type: ignore
+            from PySide6 import QtGui, QtWidgets  # type: ignore
 
             if QtWidgets.QApplication.instance() is None:
                 return
             dock = QtWidgets.QDockWidget("Entity Info", parent)
             dock.setObjectName("SketchPrint_EntityInfoDock")
+            icon_path = get_icon_path(self.icon_name)
+            if icon_path:
+                dock.setWindowIcon(QtGui.QIcon(icon_path))
             body = QtWidgets.QWidget(dock)
             form = QtWidgets.QFormLayout(body)
             for key, title in (

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Arc3Pt -->
+  <path d="M 11,46 A 24,24 0 0 1 53,46" fill="none" stroke="#0F172A" stroke-width="3.4" stroke-linecap="round" />
+  <line x1="32" y1="46" x2="32" y2="23" stroke="#64748B" stroke-width="2.2" stroke-dasharray="3,3" stroke-linecap="round" />
+  <circle cx="11" cy="46" r="5" fill="#22C55E" stroke="#0F172A" stroke-width="2.4" />
+  <circle cx="32" cy="23" r="5" fill="#0EA5E9" stroke="#0F172A" stroke-width="2.4" />
+  <circle cx="53" cy="46" r="5" fill="#22C55E" stroke="#0F172A" stroke-width="2.4" />
+</svg>

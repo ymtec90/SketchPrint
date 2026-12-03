@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Preferences -->
+  <path d="M 28,8 L 36,8 L 37.5,14 A 18,18 0 0 1 42.5,16 L 47.5,12.5 L 53,18 L 49.5,23 A 18,18 0 0 1 51.5,28 L 57.5,29.5 L 57.5,37.5 L 51.5,39 A 18,18 0 0 1 49.5,44 L 53,49 L 47.5,54.5 L 42.5,51 A 18,18 0 0 1 37.5,53 L 36,59 L 28,59 L 26.5,53 A 18,18 0 0 1 21.5,51 L 16.5,54.5 L 11,49 L 14.5,44 A 18,18 0 0 1 12.5,39 L 6.5,37.5 L 6.5,29.5 L 12.5,28 A 18,18 0 0 1 14.5,23 L 11,18 L 16.5,12.5 L 21.5,16 A 18,18 0 0 1 26.5,14 Z" fill="#475569" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <circle cx="32" cy="33.5" r="10.5" fill="#38BDF8" stroke="#0F172A" stroke-width="2.6" />
+  <circle cx="32" cy="33.5" r="4.5" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" />
+</svg>

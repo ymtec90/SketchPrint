@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Line -->
+  <line x1="12" y1="52" x2="52" y2="12" stroke="#0F172A" stroke-width="4" stroke-linecap="round" />
+  <circle cx="12" cy="52" r="5.5" fill="#22C55E" stroke="#0F172A" stroke-width="2.4" />
+  <circle cx="52" cy="12" r="5.5" fill="#22C55E" stroke="#0F172A" stroke-width="2.4" />
+  <path d="M 39,10 L 48,19 L 28,39 L 18,40 L 19,30 Z" fill="#10B981" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round" />
+  <polygon points="18,40 19,30 28,39" fill="#6EE7B7" stroke="#0F172A" stroke-width="2" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Chamfer -->
+  <polygon points="10,54 10,26 26,10 54,10 54,54" fill="#7DD3FC" stroke="#0F172A" stroke-width="3" stroke-linejoin="round" />
+  <polygon points="10,26 26,10 34,18 18,34" fill="#F97316" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round" />
+  <line x1="10" y1="26" x2="26" y2="10" stroke="#0F172A" stroke-width="3" stroke-linecap="round" />
+</svg>

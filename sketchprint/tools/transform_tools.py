@@ -111,7 +111,7 @@ class MoveCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Move.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Mover / Copiar"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -306,7 +306,7 @@ class RotateCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Rotate.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Rotacionar / Copiar"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -329,7 +329,7 @@ class ScaleCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Scale.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Escalar"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from typing import Any, Callable, Optional
 
+from sketchprint import get_icon_path
 from sketchprint.tools.paint_tool import MATERIAL_PRESETS
 
 
 class MaterialsPanel:
     """Dockable PySide6 Materials palette wrapping MATERIAL_PRESETS."""
+
+    icon_name = "SP_Panel_Materials.svg"
 
     def __init__(
         self,
@@ -26,6 +29,9 @@ class MaterialsPanel:
                 return
             dock = QtWidgets.QDockWidget("Materiais", parent)
             dock.setObjectName("SketchPrint_MaterialsDock")
+            icon_path = get_icon_path(self.icon_name)
+            if icon_path:
+                dock.setWindowIcon(QtGui.QIcon(icon_path))
             body = QtWidgets.QWidget(dock)
             vbox = QtWidgets.QVBoxLayout(body)
             lw = QtWidgets.QListWidget(body)

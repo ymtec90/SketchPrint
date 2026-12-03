@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Nesting2D (v2.1) -->
+  <rect x="8" y="10" width="48" height="44" rx="2" fill="#E0F2FE" stroke="#0F172A" stroke-width="2.8" />
+  <rect x="13" y="15" width="20" height="16" rx="1" fill="#0284C7" stroke="#0F172A" stroke-width="2.2" />
+  <rect x="36" y="15" width="15" height="22" rx="1" fill="#10B981" stroke="#0F172A" stroke-width="2.2" />
+  <polygon points="13,34 33,34 33,49 23,49 23,42 13,42" fill="#38BDF8" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round" />
+  <rect x="36" y="40" width="15" height="9" rx="1" fill="#F97316" stroke="#0F172A" stroke-width="2.2" />
+</svg>

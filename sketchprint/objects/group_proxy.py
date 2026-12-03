@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any, List, Optional, Sequence
 
+from sketchprint import get_icon_path
 from sketchprint.objects.solid_proxy import (
     apply_edges_to_solid,
     create_sketchprint_solid,
@@ -48,6 +49,11 @@ def ensure_group_properties(obj: Any) -> None:
 
 def is_sketchprint_group(obj: Any) -> bool:
     return obj is not None and getattr(obj, "SketchPrintType", None) == "Group"
+
+
+def get_group_icon_path() -> str:
+    """Return the dedicated Tree View SVG icon path for SketchPrint::Group."""
+    return get_icon_path("SP_Tree_Group.svg")
 
 
 def get_group_solid(group_obj: Any) -> Optional[Any]:

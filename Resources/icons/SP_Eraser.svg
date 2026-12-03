@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Eraser -->
+  <polygon points="8,46 56,46 50,56 14,56" fill="#93C5FD" fill-opacity="0.45" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round" />
+  <line x1="18" y1="51" x2="46" y2="51" stroke="#1D4ED8" stroke-width="2.4" stroke-dasharray="4,4" stroke-linecap="round" />
+  <polygon points="34,10 52,20 32,46 14,36" fill="#FB7185" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+  <polygon points="24,23 42,33 32,46 14,36" fill="#FDE68A" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+</svg>

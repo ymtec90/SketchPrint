@@ -91,7 +91,7 @@ class FilletCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Fillet.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Fillet Rapido"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -113,7 +113,7 @@ class ChamferCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Chamfer.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Chanfro Rapido"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

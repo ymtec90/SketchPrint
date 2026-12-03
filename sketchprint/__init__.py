@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pathlib
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 __author__ = "ymtec90"
 
 ADDON_DIR = pathlib.Path(__file__).resolve().parent.parent

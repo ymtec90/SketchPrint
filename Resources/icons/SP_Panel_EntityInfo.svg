@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Panel: Entity Info -->
+  <circle cx="32" cy="32" r="22" fill="#0284C7" stroke="#0F172A" stroke-width="3" />
+  <circle cx="32" cy="20" r="3.5" fill="#F8FAFC" />
+  <line x1="32" y1="29" x2="32" y2="45" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" />
+</svg>

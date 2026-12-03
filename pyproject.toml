@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "freecad-sketchprint"
-version = "2.0.0"
+version = "2.0.1"
 description = "Direct B-Rep modeling workbench (SketchUp-style) for FreeCAD 1.0+ with inference engine, VCB, components, and multi-slicer 3MF/STL/STEP export"
 readme = "README.md"
 license = {text = "LGPL-2.1-or-later"}

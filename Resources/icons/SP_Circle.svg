@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Circle -->
+  <circle cx="32" cy="32" r="22" fill="#6EE7B7" fill-opacity="0.72" stroke="#0F172A" stroke-width="3" />
+  <line x1="32" y1="32" x2="51" y2="21" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" />
+  <circle cx="32" cy="32" r="4.5" fill="#047857" stroke="#0F172A" stroke-width="2.2" />
+  <circle cx="51" cy="21" r="4" fill="#22C55E" stroke="#0F172A" stroke-width="2.2" />
+</svg>

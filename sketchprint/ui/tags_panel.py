@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
+from sketchprint import get_icon_path
 from sketchprint.objects.tag_manager import TagManager
 
 
 class TagsPanel:
     """Dockable PySide6 Tags panel synced with TagManager."""
+
+    icon_name = "SP_Panel_Tags.svg"
 
     def __init__(self, tag_manager: Optional[TagManager] = None, parent: Any = None) -> None:
         self.tag_manager = tag_manager or TagManager()
@@ -17,12 +20,15 @@ class TagsPanel:
         self._doc: Any = None
 
         try:
-            from PySide6 import QtWidgets  # type: ignore
+            from PySide6 import QtGui, QtWidgets  # type: ignore
 
             if QtWidgets.QApplication.instance() is None:
                 return
             dock = QtWidgets.QDockWidget("Tags", parent)
             dock.setObjectName("SketchPrint_TagsDock")
+            icon_path = get_icon_path(self.icon_name)
+            if icon_path:
+                dock.setWindowIcon(QtGui.QIcon(icon_path))
             body = QtWidgets.QWidget(dock)
             vbox = QtWidgets.QVBoxLayout(body)
             self._list_widget = QtWidgets.QListWidget(body)

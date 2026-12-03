@@ -97,7 +97,7 @@ class ViewProviderSketchPrintSolid:
         self.vobj = vobj
 
     def getIcon(self) -> str:
-        return get_icon_path("SketchPrint.svg")
+        return get_icon_path("SP_Tree_Solid.svg")
 
     def dumps(self) -> None:
         return None

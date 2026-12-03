@@ -249,20 +249,20 @@ class TestM6PurePythonAndStandards(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "CONTRIBUTING.md")))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "ARCHITECTURE.md")))
 
-        # 2. pyproject.toml valid & version 2.0.0
+        # 2. pyproject.toml valid & version parity
         import tomllib
 
         with open(os.path.join(ROOT, "pyproject.toml"), "rb") as fh:
             pyp = tomllib.load(fh)
         self.assertEqual(pyp["project"]["name"], "freecad-sketchprint")
-        self.assertEqual(pyp["project"]["version"], "2.0.0")
+        self.assertEqual(pyp["project"]["version"], "2.0.1")
         self.assertEqual(pyp["project"]["license"]["text"], "LGPL-2.1-or-later")
 
         # 3. package.xml valid Package Metadata v1 XML
         pkg_tree = ET.parse(os.path.join(ROOT, "package.xml"))
         pkg_root = pkg_tree.getroot()
         ns = {"p": "https://wiki.freecad.org/Package_Metadata"}
-        self.assertEqual(pkg_root.findtext("p:version", namespaces=ns), "2.0.0")
+        self.assertEqual(pkg_root.findtext("p:version", namespaces=ns), "2.0.1")
         self.assertEqual(pkg_root.findtext("p:freecadmin", namespaces=ns), "1.0.0")
         lic = pkg_root.find("p:license", namespaces=ns)
         self.assertIsNotNone(lic)
@@ -315,10 +315,10 @@ class TestM6FreeCADExportAndManifold(unittest.TestCase):
         import FreeCAD  # type: ignore
         import freecad.sketchprint
 
-        self.assertEqual(freecad.sketchprint.__version__, "2.0.0")
+        self.assertEqual(freecad.sketchprint.__version__, "2.0.1")
         meta = FreeCAD.Metadata(os.path.join(ROOT, "package.xml"))
         self.assertEqual(meta.Name, "SketchPrint")
-        self.assertEqual(meta.Version, "2.0.0")
+        self.assertEqual(meta.Version, "2.0.1")
         self.assertEqual(meta.FreeCADMin, "1.0.0")
         self.assertTrue(meta.Icon.endswith("SketchPrint.svg"))
         self.assertTrue(any(u.get("type") == "repository" for u in meta.Urls))

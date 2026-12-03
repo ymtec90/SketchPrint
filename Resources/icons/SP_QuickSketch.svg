@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_QuickSketch (Bridge) -->
+  <rect x="8" y="10" width="48" height="44" rx="3" fill="#E0F2FE" stroke="#0F172A" stroke-width="2.8" />
+  <path d="M 22,12 L 22,52 M 42,12 L 42,52 M 10,24 L 54,24 M 10,40 L 54,40" stroke="#CBD5E1" stroke-width="1.6" />
+  <path d="M 16,44 L 16,20 L 42,20 C 48,20 48,44 36,44 Z" fill="#EF4444" fill-opacity="0.22" stroke="#EF4444" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="16" cy="20" r="3.5" fill="#10B981" stroke="#0F172A" stroke-width="1.8" />
+  <circle cx="16" cy="44" r="3.5" fill="#10B981" stroke="#0F172A" stroke-width="1.8" />
+</svg>

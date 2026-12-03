@@ -303,7 +303,7 @@ class CircleCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_Circle.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Circulo"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -326,7 +326,7 @@ class ArcCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_Arc2Pt.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Arco 2 Pontos"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -349,7 +349,7 @@ class Arc3PtCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_Arc3Pt.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Arco 3 Pontos"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -371,7 +371,7 @@ class PolygonCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_Polygon.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Poligono"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

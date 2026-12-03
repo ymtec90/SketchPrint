@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Tree Proxy: SketchPrint::ComponentInstance -->
+  <polygon points="34,10 52,19 34,28 16,19" fill="#7DD3FC" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round" />
+  <polygon points="16,19 34,28 34,48 16,39" fill="#0EA5E9" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round" />
+  <polygon points="52,19 34,28 34,48 52,39" fill="#0369A1" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M 18,20 L 34,27 L 50,20" stroke="#FFFFFF" stroke-opacity="0.38" stroke-linecap="round" fill="none" stroke-width="1.4" />
+  <circle cx="17" cy="47" r="11" fill="#10B981" stroke="#0F172A" stroke-width="2.4" />
+  <path d="M 13,50 L 21,44 M 15,43 L 22,43 L 22,50" fill="none" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -26,6 +26,7 @@ from sketchprint.ui.entity_info_panel import EntityInfoPanel
 from sketchprint.ui.materials_panel import MaterialsPanel
 from sketchprint.ui.tags_panel import TagsPanel
 from sketchprint.ui.vcb_widget import VCBWidget
+from sketchprint.viewport.cursors import CursorBadge, CursorManager
 from sketchprint.viewport.navigation_preset import SketchUpNavigationController
 
 
@@ -44,6 +45,7 @@ class WorkbenchController:
         self.navigation_controller: SketchUpNavigationController = SketchUpNavigationController(
             preset=get_preferences().get_string("navigation_preset", "freecad")
         )
+        self.cursor_manager: CursorManager = CursorManager()
         self._active: bool = False
 
     def _ensure_initialized(self) -> None:
@@ -104,11 +106,18 @@ class WorkbenchController:
     def _handle_shortcut_action(self, action: RouterAction) -> bool:
         if self.tool_manager is None:
             return False
-        return self.tool_manager.handle_router_action(
+        handled = self.tool_manager.handle_router_action(
             action,
             doc=self._active_doc(),
             scene_graph=self._active_scene_graph(),
         )
+        if handled and action.action_type == RouterActionType.ACTIVATE_TOOL and self.tool_manager.active_tool_id:
+            self.cursor_manager.apply_to_viewport(
+                self._viewport_widget(),
+                self.tool_manager.active_tool_id,
+                badge=CursorBadge.NONE,
+            )
+        return handled
 
     @staticmethod
     def _active_doc() -> Any:
@@ -196,6 +205,7 @@ class WorkbenchController:
 
     def on_workbench_deactivated(self) -> None:
         self._active = False
+        self.cursor_manager.restore_viewport(self._viewport_widget())
         self.navigation_controller.remove_from_viewport()
         if self.shortcut_filter is not None:
             self.shortcut_filter.remove_from_viewport()
@@ -248,6 +258,10 @@ class WorkbenchController:
         preset = self.navigation_controller.set_preset(preset_name)
         return preset.value
 
+    def update_cursor_badge(self, badge: CursorBadge) -> bool:
+        """Update modifier badge for the active tool cursor on the 3D viewport."""
+        return self.cursor_manager.update_badge_on_viewport(self._viewport_widget(), badge)
+
     def activate_tool(self, tool_id: str) -> bool:
         self._ensure_initialized()
         if self.tool_manager is None:
@@ -257,6 +271,12 @@ class WorkbenchController:
             doc=self._active_doc(),
             scene_graph=self._active_scene_graph(),
         )
+        if tool is not None:
+            self.cursor_manager.apply_to_viewport(
+                self._viewport_widget(),
+                tool_id,
+                badge=CursorBadge.NONE,
+            )
         return tool is not None
 
 

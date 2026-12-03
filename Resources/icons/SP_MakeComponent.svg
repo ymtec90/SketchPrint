@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_MakeComponent -->
+  <rect x="6" y="8" width="52" height="48" rx="4" fill="#38BDF8" fill-opacity="0.12" stroke="#0284C7" stroke-width="2.6" />
+  <polygon points="22,17 33,22.5 22,28.0 11,22.5" fill="#38BDF8" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <polygon points="11,22.5 22,28.0 22,41.0 11,35.5" fill="#0284C7" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <polygon points="33,22.5 22,28.0 22,41.0 33,35.5" fill="#0369A1" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <path d="M 13,23.5 L 22,27.0 L 31,23.5" stroke="#FFFFFF" stroke-opacity="0.38" stroke-linecap="round" fill="none" stroke-width="1.4" />
+  <polygon points="42,23 53,28.5 42,34.0 31,28.5" fill="#6EE7B7" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <polygon points="31,28.5 42,34.0 42,47.0 31,41.5" fill="#10B981" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <polygon points="53,28.5 42,34.0 42,47.0 53,41.5" fill="#047857" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <path d="M 33,29.5 L 42,33.0 L 51,29.5" stroke="#FFFFFF" stroke-opacity="0.38" stroke-linecap="round" fill="none" stroke-width="1.4" />
+  <path d="M 27,20 C 31,13 37,13 40,19" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+  <polygon points="41,21 36,17 42,15" fill="#10B981" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round" />
+</svg>

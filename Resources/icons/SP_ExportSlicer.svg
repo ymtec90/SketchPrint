@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_ExportToSlicer -->
+  <line x1="8" y1="54" x2="56" y2="54" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round" />
+  <rect x="14" y="42" width="36" height="10" rx="1.5" fill="#67E8F9" stroke="#0F172A" stroke-width="2.5" />
+  <polygon points="22,8 42,8 42,20 35,30 29,30 22,20" fill="#475569" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <line x1="32" y1="30" x2="32" y2="42" stroke="#22C55E" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M 48,14 L 48,28 M 43,23 L 48,29 L 53,23" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

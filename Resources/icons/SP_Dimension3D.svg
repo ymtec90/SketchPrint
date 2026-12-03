@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Dimension3D -->
+  <line x1="12" y1="14" x2="12" y2="50" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" />
+  <line x1="52" y1="14" x2="52" y2="50" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" />
+  <line x1="14" y1="24" x2="50" y2="24" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round" />
+  <polygon points="12,24 20,19 20,29" fill="#0F172A" />
+  <polygon points="52,24 44,19 44,29" fill="#0F172A" />
+  <rect x="20" y="34" width="24" height="14" rx="3" fill="#0EA5E9" stroke="#0F172A" stroke-width="2.2" />
+  <path d="M 27,38 L 27,44 M 33,38 L 38,38 L 33,44 L 38,44" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

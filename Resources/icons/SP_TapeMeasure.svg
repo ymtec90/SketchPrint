@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_TapeMeasure -->
+  <line x1="12" y1="50" x2="56" y2="50" stroke="#475569" stroke-width="2.4" stroke-dasharray="4,4" stroke-linecap="round" />
+  <rect x="8" y="34" width="48" height="12" rx="1.5" fill="#FDE047" stroke="#0F172A" stroke-width="2.5" />
+  <path d="M 16,34 L 16,40 M 24,34 L 24,42 M 32,34 L 32,40 M 40,34 L 40,42 M 48,34 L 48,40" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+  <path d="M 10,34 C 10,16 32,16 32,34 Z" fill="#EAB308" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <circle cx="21" cy="27" r="4" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" />
+</svg>

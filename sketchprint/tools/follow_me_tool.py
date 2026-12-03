@@ -49,7 +49,7 @@ class FollowMeCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("PushPull.svg"),
+            "Pixmap": get_icon_path("SP_FollowMe.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Follow Me"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

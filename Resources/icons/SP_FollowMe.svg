@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_FollowMe -->
+  <path d="M 12,48 L 12,24 C 12,15 18,12 28,12 L 50,12 L 50,26 L 31,26 C 27,26 26,27 26,31 L 26,48 Z" fill="#0EA5E9" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+  <rect x="9" y="42" width="20" height="14" rx="1.5" fill="#7DD3FC" stroke="#0F172A" stroke-width="2.5" />
+  <path d="M 32,19 L 44,19 M 40,14 L 46,19 L 40,24" fill="none" stroke="#F97316" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

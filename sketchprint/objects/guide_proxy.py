@@ -134,6 +134,7 @@ class ViewProviderGuide:
     """Lazy Coin3D ViewProvider for GuideLine, GuidePoint, and Dimension3D."""
 
     def __init__(self, vobj: Any) -> None:
+        self.vobj = vobj
         vobj.Proxy = self
 
     def attach(self, vobj: Any) -> None:
@@ -197,7 +198,10 @@ class ViewProviderGuide:
         return "Default"
 
     def getIcon(self) -> str:
-        return get_icon_path("SketchPrint.svg")
+        obj = getattr(getattr(self, "vobj", None), "Object", None)
+        if getattr(obj, "SketchPrintType", "") == "Dimension3D":
+            return get_icon_path("SP_Tree_Dimension3D.svg")
+        return get_icon_path("SP_Tree_Guide.svg")
 
     def dumps(self) -> None:
         return None

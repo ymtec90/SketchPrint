@@ -170,7 +170,7 @@ class PaintBucketCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_PaintBucket.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Balde de Tinta"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -193,7 +193,7 @@ class MakeGroupCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_MakeGroup.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Criar Grupo"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -223,7 +223,7 @@ class MakeComponentCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_MakeComponent.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Criar Componente"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -254,7 +254,7 @@ class MakeUniqueCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_MakeUnique.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Tornar Unico"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -284,7 +284,7 @@ class ExplodeCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Explode.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Desassociar / Explodir"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

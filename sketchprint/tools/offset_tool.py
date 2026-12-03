@@ -91,7 +91,7 @@ class OffsetCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("PushPull.svg"),
+            "Pixmap": get_icon_path("SP_Offset.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Offset"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

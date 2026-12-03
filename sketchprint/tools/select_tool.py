@@ -203,7 +203,7 @@ class SelectCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Select.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Selecionar"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

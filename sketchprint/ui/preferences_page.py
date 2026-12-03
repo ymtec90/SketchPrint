@@ -165,7 +165,7 @@ class PreferencesCommand:
 
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Preferences.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "SketchPrint Preferences"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

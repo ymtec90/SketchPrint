@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_PaintBucket -->
+  <path d="M 26,14 C 26,7 36,7 36,14" fill="none" stroke="#0F172A" stroke-width="2.8" stroke-linecap="round" />
+  <polygon points="22,16 44,28 32,48 10,36" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M 44,28 C 52,32 54,42 50,50 C 48,54 42,54 40,50 C 38,45 43,38 44,28 Z" fill="#8B5CF6" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <polygon points="12,50 38,50 44,56 8,56" fill="#06B6D4" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round" />
+</svg>

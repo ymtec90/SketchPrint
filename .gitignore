@@ -21,5 +21,5 @@ env/
 .vscode/
 .idea/
 .DS_Store
-Icon?
+Icon[^sS]
 *.swp

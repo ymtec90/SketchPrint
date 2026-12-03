@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Explode -->
+  <rect x="18" y="18" width="28" height="28" rx="2" fill="none" stroke="#3B82F6" stroke-width="2.2" stroke-dasharray="4,3" />
+  <polygon points="22,22 42,22 36,28 28,28" fill="#93C5FD" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round" />
+  <polygon points="22,42 42,42 36,36 28,36" fill="#3B82F6" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M 18,18 L 8,8 M 8,8 L 16,8 M 8,8 L 8,16" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 46,18 L 56,8 M 56,8 L 48,8 M 56,8 L 56,16" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 18,46 L 8,56 M 8,56 L 16,56 M 8,56 L 8,48" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 46,46 L 56,56 M 56,56 L 48,56 M 56,56 L 56,48" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

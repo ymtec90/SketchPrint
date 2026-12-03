@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_PushPull -->
+  <polygon points="32,26 52,35.5 32,45.0 12,35.5" fill="#7DD3FC" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <polygon points="12,35.5 32,45.0 32,61.0 12,51.5" fill="#0EA5E9" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <polygon points="52,35.5 32,45.0 32,61.0 52,51.5" fill="#0369A1" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <path d="M 14,36.5 L 32,44.0 L 50,36.5" stroke="#FFFFFF" stroke-opacity="0.38" stroke-linecap="round" fill="none" stroke-width="1.4" />
+  <path d="M 32,6 L 21,18 L 27.5,18 L 27.5,33 L 36.5,33 L 36.5,18 L 43,18 Z" fill="#F97316" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+</svg>

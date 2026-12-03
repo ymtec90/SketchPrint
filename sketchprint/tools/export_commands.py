@@ -64,7 +64,7 @@ class ExportToSlicerCommand:
 
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": get_icon_path("PrintExport.svg"),
+            "Pixmap": get_icon_path("SP_ExportSlicer.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Export to Slicer"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -115,7 +115,7 @@ class ExportFileCommand:
 
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": get_icon_path("PrintExport.svg"),
+            "Pixmap": get_icon_path("SP_ExportFile.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Export 3MF / STL / STEP"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -178,7 +178,7 @@ class ValidateManifoldCommand:
 
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_ValidateManifold.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Validate Solid (Manifold)"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

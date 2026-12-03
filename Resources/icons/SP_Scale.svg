@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Scale -->
+  <rect x="10" y="10" width="44" height="44" rx="2" fill="#7DD3FC" fill-opacity="0.22" stroke="#EAB308" stroke-width="2.8" />
+  <rect x="10" y="34" width="20" height="20" rx="1.5" fill="#0EA5E9" stroke="#0F172A" stroke-width="2.5" />
+  <path d="M 28,36 L 47,17 M 38,17 L 47,17 L 47,26" fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="7" y="7" width="7" height="7" fill="#FDE047" stroke="#0F172A" stroke-width="2" />
+  <rect x="50" y="7" width="7" height="7" fill="#FDE047" stroke="#0F172A" stroke-width="2" />
+  <rect x="50" y="50" width="7" height="7" fill="#FDE047" stroke="#0F172A" stroke-width="2" />
+</svg>

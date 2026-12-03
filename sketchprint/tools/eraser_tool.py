@@ -107,7 +107,7 @@ class EraserCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Eraser.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Borracha"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

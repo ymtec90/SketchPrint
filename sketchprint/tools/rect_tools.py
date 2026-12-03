@@ -259,7 +259,7 @@ class RectangleCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_Rectangle.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Retangulo"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -282,7 +282,7 @@ class RotatedRectangleCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_RotatedRectangle.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Retangulo Rotacionado"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

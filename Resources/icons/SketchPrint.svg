@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-  <!-- 3D Cube Top Face -->
-  <polygon points="12,3 20.5,7.5 12,12 3.5,7.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
-  <!-- Left Face -->
-  <polygon points="3.5,7.5 12,12 12,21 3.5,16.5" fill="#34D399" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
-  <!-- Right Face -->
-  <polygon points="20.5,7.5 12,12 12,21 20.5,16.5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
-  <!-- Inner Accent Lines -->
-  <path d="M 12,3 L 12,12 M 12,12 L 3.5,7.5 M 12,12 L 20.5,7.5" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" />
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint Workbench Brand -->
+  <polygon points="32,22 52,32 32,42 12,32" fill="#38BDF8" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+  <polygon points="12,32 32,42 32,60 12,50" fill="#0284C7" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+  <polygon points="52,32 32,42 32,60 52,50" fill="#0369A1" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M 14,33 L 32,41 L 50,33" stroke="#FFFFFF" stroke-opacity="0.38" stroke-linecap="round" fill="none" stroke-width="1.4" />
+  <polygon points="32,25 43,30.5 32,36 21,30.5" fill="#E0F2FE" stroke="#0F172A" stroke-width="2" stroke-linejoin="round" />
+  <path d="M 32,7 L 22,17 L 27.5,17 L 27.5,30 L 36.5,30 L 36.5,17 L 42,17 Z" fill="#10B981" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" />
+  <line x1="29.5" y1="16" x2="29.5" y2="27" stroke="#FFFFFF" stroke-opacity="0.38" stroke-linecap="round" fill="none" stroke-width="1.6" />
 </svg>

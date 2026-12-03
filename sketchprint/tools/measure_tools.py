@@ -262,7 +262,7 @@ class TapeMeasureCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_TapeMeasure.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Trena / Guias"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -285,7 +285,7 @@ class ProtractorCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Protractor.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Transferidor"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -307,7 +307,7 @@ class Dimension3DCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path("SP_Dimension3D.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Cotas 3D"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

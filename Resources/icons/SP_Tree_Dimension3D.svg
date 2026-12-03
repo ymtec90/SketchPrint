@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Tree Proxy: Dimension3D -->
+  <line x1="10" y1="16" x2="10" y2="48" stroke="#0F172A" stroke-width="3" stroke-linecap="round" />
+  <line x1="54" y1="16" x2="54" y2="48" stroke="#0F172A" stroke-width="3" stroke-linecap="round" />
+  <line x1="12" y1="32" x2="52" y2="32" stroke="#0EA5E9" stroke-width="3.4" stroke-linecap="round" />
+  <polygon points="10,32 20,26 20,38" fill="#0EA5E9" stroke="#0F172A" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="54,32 44,26 44,38" fill="#0EA5E9" stroke="#0F172A" stroke-width="2" stroke-linejoin="round" />
+</svg>

@@ -119,7 +119,7 @@ class LineCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_Line.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Linha"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

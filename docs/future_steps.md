@@ -1,6 +1,6 @@
 # Próximos Passos e Roadmap Pós-v2.0 — SketchPrint Workbench
 
-> **Referência Base:** [`PRD.md`](PRD.md) (Seções 2, 3.2, 10, 11.2 e 12)  
+> **Referência Base:** [`PRD.md`](PRD.md) (v2.0) | [`PRD_v2.1.md`](PRD_v2.1.md) (Especificação formal da v2.1)  
 > **Baseline:** Fechamento do MVP `v2.0.0` (Milestones `M1`–`M6`)
 
 Este documento formaliza o plano de evolução recomendado para o **SketchPrint** após a conclusão do escopo funcional da versão **2.0.0**, priorizando primeiro o amadurecimento prático na GUI, assets visuais e distribuição oficial no FreeCAD, seguido pelas expansões geométricas e de fabricação previstas para as séries **v2.1.0** e **v2.2.0+**.
@@ -43,6 +43,8 @@ Foco em polimento de UX, completude visual, automação de qualidade e distribui
 ---
 
 ## Fase 2 — Evolução Geométrica e Fabricação 2D (`v2.1.0`)
+
+> **Especificação Completa:** Consulte [`docs/PRD_v2.1.md`](PRD_v2.1.md) para o PRD detalhado da versão `2.1.0` (incluindo o *SketchPrint Icon System v2.1* de 50 ícones `64×64`, `ViewportEventBridge`, Superfícies Curvas, `Shell 3D`, BOM, `DXF`/`SVG` e *Nesting 2D*).
 
 Com a `v2.0.x` estável e distribuída, o próximo ciclo de produto deve atacar os dois gargalos de maior valor identificados nas [Seções 3.2](PRD.md#32-fora-do-escopo-na-v200-roadmap-futuro) e [10 do PRD](PRD.md#10-casos-de-borda-riscos-técnicos-e-mitigações).
 

@@ -4,6 +4,16 @@ Todas as mudanças notáveis do **SketchPrint Workbench** são documentadas nest
 
 ---
 
+## [2.0.1] - 2026-12-02
+
+### Adicionado
+- **SketchPrint Icon System `64×64` Dual-Theme (Milestone M7)**: 50 ícones SVG dedicados (`SketchPrint.svg` + 49 `SP_*.svg`) com contorno `#0F172A` legível nos temas Claro e Escuro do FreeCAD e HiDPI, além da atualização dos 3 aliases legados (`QuickDraw.svg`, `PushPull.svg`, `PrintExport.svg`) para `64×64`.
+- **Mapeamento 1-para-1 em Comandos, Árvore e Painéis**: todos os comandos das 5 toolbars passam a exibir ícones exclusivos (`SP_*.svg`); proxies da *Tree View* (`Solid`, `Group`, `ComponentDef`, `ComponentInstance`, `Guide`, `Dimension3D`) e painéis (`Entity Info`, `Tags`, `Materiais`) ganham ícones dedicados.
+- **Cursores Contextuais & Badges (`RF-202`)**: novo módulo `sketchprint/viewport/cursors.py` (`CursorManager`, `CursorBadge`) integrado ao `WorkbenchController` para renderização HiDPI com *badges* dinâmicos (`+` cópia, cadeado trava, conta-gotas, suavizar) isolados à viewport 3D.
+- **Auditoria de Ícones & PRD `v2.1.0`**: nova suíte [`tests/test_icons_compliance.py`](tests/test_icons_compliance.py) validando `viewBox="0 0 64 64"`, tamanho `<= 12 KB`, contraste Dual-Theme e mapeamento 1-para-1 no CI; especificação formal da série `v2.1.0` publicada em [`docs/PRD_v2.1.md`](docs/PRD_v2.1.md).
+
+---
+
 ## [2.0.0] - 2026-12-02
 
 ### Adicionado

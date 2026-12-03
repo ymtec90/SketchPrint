@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any, List, Optional, Tuple
 
+from sketchprint import get_icon_path
 from sketchprint.geometry.direct_transforms import scale_shape
 from sketchprint.objects.group_proxy import merge_exploded_shape_into_solid
 from sketchprint.objects.solid_proxy import (
@@ -125,6 +126,16 @@ def is_component_instance(obj: Any) -> bool:
             getattr(obj, "SketchPrintType", None) == "ComponentInstance"
         )
     return getattr(obj, "SketchPrintType", None) == "ComponentInstance"
+
+
+def get_component_def_icon_path() -> str:
+    """Return the dedicated Tree View SVG icon path for SketchPrint::ComponentDef."""
+    return get_icon_path("SP_Tree_ComponentDef.svg")
+
+
+def get_component_instance_icon_path() -> str:
+    """Return the dedicated Tree View SVG icon path for ComponentInstance (App::Link)."""
+    return get_icon_path("SP_Tree_ComponentInstance.svg")
 
 
 def get_component_def_solid(comp_def: Any) -> Optional[Any]:

@@ -81,12 +81,13 @@ class BooleanTool(InteractiveTool):
 
 class _BaseBooleanCommand:
     op_id = "boolean_union"
+    icon_name = "SP_BooleanUnion.svg"
     menu_text = "Uniao Booleana"
     tooltip = "Unir dois solidos fechados (manifold)"
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("SketchPrint.svg"),
+            "Pixmap": get_icon_path(self.icon_name),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", self.menu_text),
             "ToolTip": QT_TRANSLATE_NOOP("SketchPrint", self.tooltip),
         }
@@ -102,23 +103,27 @@ class _BaseBooleanCommand:
 
 class BooleanUnionCommand(_BaseBooleanCommand):
     op_id = "boolean_union"
+    icon_name = "SP_BooleanUnion.svg"
     menu_text = "Booleana: Uniao"
     tooltip = "Unir dois grupos ou solidos fechados"
 
 
 class BooleanSubtractCommand(_BaseBooleanCommand):
     op_id = "boolean_subtract"
+    icon_name = "SP_BooleanSubtract.svg"
     menu_text = "Booleana: Subtracao"
     tooltip = "Subtrair segundo solido do primeiro"
 
 
 class BooleanIntersectCommand(_BaseBooleanCommand):
     op_id = "boolean_intersect"
+    icon_name = "SP_BooleanIntersect.svg"
     menu_text = "Booleana: Intersecao"
     tooltip = "Manter apenas o volume comum entre dois solidos"
 
 
 class BooleanTrimCommand(_BaseBooleanCommand):
     op_id = "boolean_trim"
+    icon_name = "SP_BooleanTrim.svg"
     menu_text = "Booleana: Trim / Aparar"
     tooltip = "Subtrair mantendo o solido ferramenta"

@@ -137,7 +137,7 @@ class PushPullCommand:
 
     def GetResources(self) -> Dict[str, str]:
         return {
-            "Pixmap": get_icon_path("PushPull.svg"),
+            "Pixmap": get_icon_path("SP_PushPull.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Push/Pull"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

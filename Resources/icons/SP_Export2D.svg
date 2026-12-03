@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Export2D (v2.1) -->
+  <polygon points="21,10 33,16 21,22 9,16" fill="#38BDF8" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <polygon points="9,16 21,22 21,32 9,26" fill="#0284C7" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <polygon points="33,16 21,22 21,32 33,26" fill="#0369A1" stroke="#0F172A" stroke-width="2.3" stroke-linejoin="round" />
+  <path d="M 11,17 L 21,21 L 31,17" stroke="#FFFFFF" stroke-opacity="0.38" stroke-linecap="round" fill="none" stroke-width="1.4" />
+  <path d="M 38,16 C 46,16 48,22 48,28 M 43,24 L 48,30 L 53,24" fill="none" stroke="#F97316" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="16" y="34" width="38" height="22" rx="2" fill="#E0F2FE" stroke="#F97316" stroke-width="2.8" />
+  <circle cx="28" cy="45" r="5" fill="none" stroke="#F97316" stroke-width="2.4" />
+  <rect x="38" y="40" width="10" height="10" fill="none" stroke="#0E7490" stroke-width="2.2" />
+</svg>

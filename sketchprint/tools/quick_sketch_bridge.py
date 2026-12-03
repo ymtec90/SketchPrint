@@ -117,7 +117,7 @@ class QuickSketchCommand:
 
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_QuickSketch.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "QuickSketch (Bridge)"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",
@@ -151,7 +151,7 @@ class ImprintQuickSketchCommand:
 
     def GetResources(self) -> dict[str, str]:
         return {
-            "Pixmap": get_icon_path("QuickDraw.svg"),
+            "Pixmap": get_icon_path("SP_ImprintQuickSketch.svg"),
             "MenuText": QT_TRANSLATE_NOOP("SketchPrint", "Imprint QuickSketch"),
             "ToolTip": QT_TRANSLATE_NOOP(
                 "SketchPrint",

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_DrawOnSurface (v2.1) -->
+  <path d="M 10,24 C 10,14 54,14 54,24 L 54,46 C 54,56 10,56 10,46 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round" />
+  <ellipse cx="32" cy="24" rx="22" ry="7.5" fill="#E0F2FE" stroke="#0F172A" stroke-width="2.4" />
+  <path d="M 20,34 C 26,38 38,38 44,34 L 44,46 C 38,50 26,50 20,46 Z" fill="#6EE7B7" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M 46,6 L 54,14 L 38,30 L 30,31 L 31,23 Z" fill="#10B981" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round" />
+</svg>

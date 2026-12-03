@@ -1,6 +1,6 @@
-# SketchPrint Workbench para FreeCAD (`v2.0.0`) 🛠️🖨️
+# SketchPrint Workbench para FreeCAD (`v2.0.1`) 🛠️🖨️
 
-> **Versão Atual:** `v2.0.0` (MVP Completo)  
+> **Versão Atual:** `v2.0.1` (Milestone M7 — Icon System `64×64` & Cursores Contextuais)  
 > **Compatibilidade:** FreeCAD **1.0+** / **1.1+** (Linux, macOS e Windows) | **Python:** 3.10+ (`PySide6`)  
 > **Licença:** LGPL-2.1-or-later ([`LICENSE`](LICENSE) | [`package.xml`](package.xml))
 

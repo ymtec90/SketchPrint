@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_Move -->
+  <rect x="8" y="34" width="18" height="18" rx="2" fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="3,3" />
+  <path d="M 32,7 L 25,15 L 29.5,15 L 29.5,29.5 L 15,29.5 L 15,25 L 7,32 L 15,39 L 15,34.5 L 29.5,34.5 L 29.5,49 L 25,49 L 32,57 L 39,49 L 34.5,49 L 34.5,34.5 L 49,34.5 L 49,39 L 57,32 L 49,25 L 49,29.5 L 34.5,29.5 L 34.5,15 L 39,15 Z" fill="#F97316" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round" />
+</svg>

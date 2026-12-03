@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- SketchPrint_BooleanUnion -->
+  <path d="M 10,24 L 24,24 L 24,10 L 52,10 L 52,38 L 38,38 L 38,52 L 10,52 Z" fill="#0EA5E9" stroke="#0F172A" stroke-width="3" stroke-linejoin="round" />
+  <path d="M 40,18 L 46,18 M 43,15 L 43,21" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" />
+</svg>
